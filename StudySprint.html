@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySprint — Smart Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --base-font-size: 16px;
+      --bg-canvas: #eef8f2;
+      --bg-card: #ffffff;
+      --bg-card-hover: #ffffff;
+      --gs: #e3f6eb;
+      --border-subtle: #dcece2;
+      --border-strong: #23b05e;
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --text-primary: #132b1e;
+      --text-secondary: #547562;
+      --accent-primary: #22a85a;
+      --accent-hover: #1b8f4b;
+      --accent-secondary: #59d68f;
+      --accent-soft: #e6f7ed;
+      --accent-soft-border: #bfe6cf;
+      --accent-text: #166b3a;
+      --btn-on-accent: #ffffff;
+      --shadow-bento: 0 6px 20px rgba(24, 128, 68, 0.06);
+      --shadow-bento-hover: 0 14px 30px rgba(24, 128, 68, 0.12);
+    }
+
+    html.dark {
+      --bg-canvas: #08150e;
+      --bg-card: #102319;
+      --bg-card-hover: #142b1f;
+      --gs: #163425;
+      --border-subtle: #1e3a2a;
+      --border-strong: #3fcf7d;
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --text-primary: #e4f5ea;
+      --text-secondary: #98bca8;
+      --accent-primary: #3fcf7d;
+      --accent-hover: #32b86b;
+      --accent-secondary: #1c7a46;
+      --accent-soft: rgba(63, 207, 125, 0.15);
+      --accent-soft-border: rgba(63, 207, 125, 0.32);
+      --accent-text: #86efac;
+      --btn-on-accent: #072113;
+      --shadow-bento: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-bento-hover: 0 18px 44px rgba(0, 0, 0, 0.58);
+    }
+
+    /* Lavender Palette */
+    html[data-palette="lavender"] {
+      --bg-canvas: #f6f3fd;
+      --border-subtle: #e7e0f7;
+      --border-strong: #8b5cf6;
+      --text-primary: #24173d;
+      --text-secondary: #68578a;
+      --accent-primary: #7c4dff;
+      --accent-hover: #673ab7;
+      --accent-secondary: #b39ddb;
+      --accent-soft: #efeafd;
+      --accent-soft-border: #d5c7fa;
+      --accent-text: #5628b8;
+      --btn-on-accent: #ffffff;
+      --shadow-bento: 0 6px 20px rgba(124, 77, 255, 0.07);
+      --shadow-bento-hover: 0 14px 30px rgba(124, 77, 255, 0.14);
+    }
+    html.dark[data-palette="lavender"] {
+      --bg-canvas: #120c21;
+      --bg-card: #1b1330;
+      --border-subtle: #2d204d;
+      --border-strong: #b39ddb;
+      --text-primary: #f2edff;
+      --text-secondary: #b9abd9;
+      --accent-primary: #a78bfa;
+      --accent-hover: #9061f9;
+      --accent-secondary: #6d28d9;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --accent-soft-border: rgba(167, 139, 250, 0.34);
+      --accent-text: #ddd6fe;
+      --btn-on-accent: #180d30;
+    }
+
+    /* Cherry Blossom Palette (Soft Baby Pink & Rose) */
+    html[data-palette="cherry"] {
+      --bg-canvas: #fdf2f7;
+      --border-subtle: #f7dbe8;
+      --border-strong: #ec70a4;
+      --text-primary: #42192d;
+      --text-secondary: #8a4b68;
+      --accent-primary: #e8689d;
+      --accent-hover: #d44d85;
+      --accent-secondary: #f9a8cb;
+      --accent-soft: #fde8f1;
+      --accent-soft-border: #f8c4db;
+      --accent-text: #9d2859;
+      --btn-on-accent: #ffffff;
+      --shadow-bento: 0 6px 20px rgba(232, 104, 157, 0.08);
+      --shadow-bento-hover: 0 14px 30px rgba(232, 104, 157, 0.15);
+    }
+    html.dark[data-palette="cherry"] {
+      --bg-canvas: #1f0e16;
+      --bg-card: #2c1420;
+      --border-subtle: #472134;
+      --border-strong: #f48fb8;
+      --text-primary: #fdebf3;
+      --text-secondary: #dfa4be;
+      --accent-primary: #f48fb8;
+      --accent-hover: #ec70a4;
+      --accent-secondary: #a83264;
+      --accent-soft: rgba(244, 143, 184, 0.16);
+      --accent-soft-border: rgba(244, 143, 184, 0.34);
+      --accent-text: #fbcfe8;
+      --btn-on-accent: #2e0d1d;
+    }
+
+    /* Butter Yellow Sunflower Palette (Light Butter Yellow & Warm Gold) */
+    html[data-palette="sunflower"] {
+      --bg-canvas: #fefce8;
+      --border-subtle: #f5eeb8;
+      --border-strong: #eab308;
+      --text-primary: #3b3208;
+      --text-secondary: #75651d;
+      --accent-primary: #fde047;
+      --accent-hover: #facc15;
+      --accent-secondary: #fef08a;
+      --accent-soft: #fef9c3;
+      --accent-soft-border: #f5e682;
+      --accent-text: #6e5907;
+      --btn-on-accent: #3b3208;
+      --shadow-bento: 0 6px 20px rgba(217, 175, 16, 0.08);
+      --shadow-bento-hover: 0 14px 30px rgba(217, 175, 16, 0.15);
+    }
+    html.dark[data-palette="sunflower"] {
+      --bg-canvas: #1c1907;
+      --bg-card: #29240b;
+      --border-subtle: #453d13;
+      --border-strong: #fde047;
+      --text-primary: #fefce8;
+      --text-secondary: #ded38a;
+      --accent-primary: #fde047;
+      --accent-hover: #facc15;
+      --accent-secondary: #a1820a;
+      --accent-soft: rgba(253, 224, 71, 0.16);
+      --accent-soft-border: rgba(253, 224, 71, 0.34);
+      --accent-text: #fef08a;
+      --btn-on-accent: #292306;
+    }
+
+    /* Bluebell Palette (Soft Sky Blue) */
+    html[data-palette="bluebell"] {
+      --bg-canvas: #f0f7fe;
+      --border-subtle: #d8e8f9;
+      --border-strong: #4a8df6;
+      --text-primary: #142945;
+      --text-secondary: #537196;
+      --accent-primary: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-secondary: #7db0fb;
+      --accent-soft: #e7f1fe;
+      --accent-soft-border: #bfd9fc;
+      --accent-text: #1d4ed8;
+      --btn-on-accent: #ffffff;
+      --shadow-bento: 0 6px 20px rgba(59, 130, 246, 0.07);
+      --shadow-bento-hover: 0 14px 30px rgba(59, 130, 246, 0.14);
+    }
+    html.dark[data-palette="bluebell"] {
+      --bg-canvas: #0b1524;
+      --bg-card: #122136;
+      --border-subtle: #1e3554;
+      --border-strong: #7db0fb;
+      --text-primary: #e8f1fc;
+      --text-secondary: #9cb6d9;
+      --accent-primary: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-secondary: #1d4ed8;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --accent-soft-border: rgba(96, 165, 250, 0.34);
+      --accent-text: #bfdbfe;
+      --btn-on-accent: #09172b;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(168, 235, 196, 0.45), transparent 42%),
+        radial-gradient(circle at 100% 20%, rgba(132, 224, 171, 0.32), transparent 38%),
+        var(--bg-canvas);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      transition: background 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    html[data-palette="lavender"] body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(196, 181, 253, 0.42), transparent 42%),
+        radial-gradient(circle at 100% 20%, rgba(167, 139, 250, 0.28), transparent 38%),
+        var(--bg-canvas);
+    }
+    html[data-palette="cherry"] body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(251, 207, 232, 0.55), transparent 42%),
+        radial-gradient(circle at 100% 20%, rgba(244, 143, 184, 0.32), transparent 38%),
+        var(--bg-canvas);
+    }
+    html[data-palette="sunflower"] body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(254, 249, 195, 0.75), transparent 42%),
+        radial-gradient(circle at 100% 20%, rgba(253, 224, 71, 0.36), transparent 38%),
+        var(--bg-canvas);
+    }
+    html[data-palette="bluebell"] body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(191, 219, 254, 0.5), transparent 42%),
+        radial-gradient(circle at 100% 20%, rgba(147, 197, 253, 0.32), transparent 38%),
+        var(--bg-canvas);
+    }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: var(--shadow-bento), var(--inner-highlight);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.35s ease;
+    }
+
+    .bento-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-bento-hover), var(--inner-highlight);
+    }
+
+    /* Dynamic Theme Utility Classes */
+    .theme-text-primary { color: var(--text-primary); }
+    .theme-text-secondary { color: var(--text-secondary); }
+    .theme-accent-text { color: var(--accent-text); }
+    .theme-accent-solid { color: var(--accent-primary); }
+    .theme-border { border-color: var(--border-subtle); }
+
+    .theme-btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--btn-on-accent);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .theme-btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .theme-btn-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-soft-border);
+      transition: filter 0.2s ease, background-color 0.2s ease;
+    }
+    .theme-btn-soft:hover {
+      filter: brightness(0.96);
+    }
+
+    .theme-badge-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .theme-input {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .theme-subcard {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .theme-checkbox {
+      accent-color: var(--accent-primary);
+    }
+
+    .hero-green-banner {
+      background: linear-gradient(90deg, #27b562 0%, #20a658 55%, #26b863 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(32, 166, 88, 0.22);
+    }
+    .hero-green-banner .banner-sub { color: rgba(255, 255, 255, 0.9); }
+    .hero-green-banner .banner-back { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    .hero-green-banner .banner-back:hover { background: rgba(255, 255, 255, 0.32); }
+
+    html[data-palette="lavender"] .hero-green-banner {
+      background: linear-gradient(90deg, #8b5cf6 0%, #7c4dff 55%, #9575cd 100%);
+      box-shadow: 0 10px 24px rgba(124, 77, 255, 0.22);
+    }
+    html[data-palette="cherry"] .hero-green-banner {
+      background: linear-gradient(90deg, #f078ab 0%, #e56399 55%, #f285b3 100%);
+      box-shadow: 0 10px 24px rgba(229, 99, 153, 0.22);
+    }
+    html[data-palette="sunflower"] .hero-green-banner {
+      background: linear-gradient(90deg, #fef08a 0%, #fde047 55%, #fef08a 100%);
+      color: #3b3208;
+      box-shadow: 0 10px 24px rgba(224, 184, 20, 0.22);
+    }
+    html[data-palette="sunflower"] .hero-green-banner .banner-sub { color: #5e500e; }
+    html[data-palette="sunflower"] .hero-green-banner .banner-back { background: rgba(59, 50, 8, 0.12); color: #3b3208; }
+    html[data-palette="sunflower"] .hero-green-banner .banner-back:hover { background: rgba(59, 50, 8, 0.2); }
+
+    html[data-palette="bluebell"] .hero-green-banner {
+      background: linear-gradient(90deg, #4a8df6 0%, #3b82f6 55%, #60a5fa 100%);
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.22);
+    }
+    html[data-palette="bluebell"] body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(191, 219, 254, 0.5), transparent 42%),
+        radial-gradient(circle at 100% 20%, rgba(147, 197, 253, 0.32), transparent 38%),
+        var(--bg-canvas);
+    }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: var(--shadow-bento), var(--inner-highlight);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.35s ease;
+    }
+
+    .bento-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-bento-hover), var(--inner-highlight);
+    }
+
+    .hero-green-banner {
+      background: linear-gradient(90deg, #27b562 0%, #20a658 55%, #26b863 100%);
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(32, 166, 88, 0.18);
+    }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: var(--shadow-bento), var(--inner-highlight);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.35s ease;
+    }
+
+    .bento-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-bento-hover), var(--inner-highlight);
+    }
+
+    .hero-green-banner {
+      background: linear-gradient(90deg, #27b562 0%, #20a658 55%, #26b863 100%);
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(32, 166, 88, 0.22);
+    }
+    html[data-palette="lavender"] .hero-green-banner {
+      background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 55%, #9333ea 100%);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.22);
+    }
+    html[data-palette="cherry"] .hero-green-banner {
+      background: linear-gradient(90deg, #f078ab 0%, #e56399 55%, #f285b3 100%);
+      box-shadow: 0 10px 24px rgba(229, 99, 153, 0.22);
+    }
+    html[data-palette="sunflower"] .hero-green-banner {
+      background: linear-gradient(90deg, #fef08a 0%, #fde047 55%, #fef08a 100%);
+      color: #3b3208;
+      box-shadow: 0 10px 24px rgba(224, 184, 20, 0.22);
+    }
+    html[data-palette="bluebell"] .hero-green-banner {
+      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 55%, #4f46e5 100%);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .view-section {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #leaves-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-leaf {
+      position: absolute;
+      left: -40px;
+      border-radius: 0 100% 0 100%;
+      opacity: 0.35;
+      animation: blow linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes blow {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(28vw, calc(var(--dy) * 0.2)) rotate(180deg) scale(1.08); }
+      50% { transform: translate(58vw, calc(var(--dy) * 0.6)) rotate(380deg); }
+      75% { transform: translate(88vw, calc(var(--dy) * 0.8)) rotate(560deg) scale(0.92); }
+      100% { transform: translate(118vw, var(--dy)) rotate(740deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #leaves-container { display: none; }
+    }
+
+    /* Custom range slider matching reference */
+    input[type="range"].green-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2ebe5;
+      outline: none;
+    }
+    html.dark input[type="range"].green-slider {
+      background: #1b3828;
+    }
+    input[type="range"].green-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Ambient Blowing Leaves Layer -->
+  <div id="leaves-container" aria-hidden="true"></div>
+
+  <!-- Toast Banner -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28">
+
+    <!-- Top Header Row (Brand + Greeting on Left, Pill Profile/Streak/Gear/Theme on Right) -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-5">
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+          <div class="w-9 h-9 rounded-xl theme-badge-soft flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-xl sm:text-[22px] tracking-tight leading-none theme-text-primary">
+              Study<span class="theme-accent-text">Sprint</span>
+            </div>
+            <p id="header-greeting" class="text-xs font-medium theme-text-secondary mt-1">
+              Good afternoon, Student
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right Pill Cluster -->
+      <div style="background-color: var(--bg-card); border-color: var(--border-subtle);" class="flex items-center gap-2 border rounded-full px-3 py-1.5 shadow-sm">
+        <button onclick="navigateTo('settings')" class="flex items-center gap-2 pr-1 text-left focus:outline-none">
+          <span id="header-pill-user" class="text-xs font-bold theme-text-primary">Student</span>
+          <span class="flex items-center gap-1 text-xs font-bold theme-text-primary">
+            <span>🔥</span>
+            <span id="header-streak-num" class="font-mono">0</span>
+          </span>
+          <span id="header-avatar-circle" class="w-6 h-6 rounded-full theme-badge-soft text-xs font-extrabold flex items-center justify-center">
+            S
+          </span>
+        </button>
+
+        <button onclick="navigateTo('settings')" class="p-1.5 rounded-full hover:opacity-75 theme-text-secondary transition-opacity" title="Settings & Preferences" aria-label="Settings">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+
+        <button onclick="toggleTheme()" class="p-1.5 rounded-full hover:opacity-75 theme-text-secondary transition-opacity" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Subpage Banner Header -->
+    <div id="subpage-banner" class="hidden hero-green-banner px-5 py-3.5 mb-6 flex items-center justify-between">
+      <button onclick="navigateTo('home')" class="banner-back px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors flex items-center gap-1.5">
+        <span>← Home</span>
+      </button>
+      <h2 id="subpage-banner-title" class="font-extrabold text-base sm:text-lg tracking-tight">Performance Dashboard</h2>
+      <div class="w-16"></div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 1: HOME HUB
+         ===================================================================== -->
+    <main id="view-home" class="view-section space-y-6">
+
+      <!-- Thought of the Day Hero Banner -->
+      <section onclick="cycleDailyQuote()" title="Click for another thought" class="hero-green-banner px-6 py-7 sm:py-8 text-center cursor-pointer select-none transition-transform hover:scale-[1.004]">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide banner-sub mb-2">
+          <span>✨</span>
+          <span>Thought of the day</span>
+        </div>
+        <h1 id="home-quote-main" class="font-extrabold text-2xl sm:text-3xl md:text-[34px] leading-tight tracking-tight max-w-3xl mx-auto">
+          The best time to revise was yesterday. The next best is now.
+        </h1>
+        <p id="home-quote-sub" class="text-xs sm:text-sm font-medium banner-sub mt-2.5">
+          Now every day. Keep going!
+        </p>
+      </section>
+
+      <!-- Smart Alerts Card -->
+      <section class="bento-card p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-3.5">
+          <span class="text-amber-500 text-base">⚠️</span>
+          <h2 class="font-extrabold text-base theme-text-primary">Smart Alerts</h2>
+        </div>
+        <div id="home-smart-alerts" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 3x2 + 1 Bento Module Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- 1. Performance Dashboard -->
+        <div onclick="navigateTo('dashboard')" role="button" tabindex="0" class="bento-card bento-card-hover p-7 flex flex-col items-center justify-center text-center min-h-[215px] cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl theme-badge-soft flex items-center justify-center mb-3.5 shadow-inner">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="11" width="4" height="9" rx="1" fill="#3B82F6"/>
+              <rect x="10" y="6" width="4" height="14" rx="1" fill="#10B981"/>
+              <rect x="16" y="3" width="4" height="17" rx="1" fill="#8B5CF6"/>
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-base theme-text-primary">Performance Dashboard</h3>
+          <p class="text-xs theme-text-secondary mt-1 max-w-[220px]">Study hours, subject chart, priority subject and goal progress</p>
+        </div>
+
+        <!-- 2. Log a Session -->
+        <div onclick="navigateTo('log')" role="button" tabindex="0" class="bento-card bento-card-hover p-7 flex flex-col items-center justify-center text-center min-h-[215px] cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl theme-badge-soft flex items-center justify-center mb-3.5 shadow-inner">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-base theme-text-primary">Log a Session</h3>
+          <p class="text-xs theme-text-secondary mt-1 max-w-[220px]">Record subject, duration and confidence</p>
+        </div>
+
+        <!-- 3. Performance Analysis -->
+        <div onclick="navigateTo('analysis')" role="button" tabindex="0" class="bento-card bento-card-hover p-7 flex flex-col items-center justify-center text-center min-h-[215px] cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl theme-badge-soft flex items-center justify-center mb-3.5 shadow-inner">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 15l3-4 3 2 4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-base theme-text-primary">Performance Analysis</h3>
+          <p class="text-xs theme-text-secondary mt-1 max-w-[220px]">Trends, subject ranking and recommendations</p>
+        </div>
+
+        <!-- 4. Focus Timer -->
+        <div onclick="navigateTo('timer')" role="button" tabindex="0" class="bento-card bento-card-hover p-7 flex flex-col items-center justify-center text-center min-h-[215px] cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl theme-badge-soft flex items-center justify-center mb-3.5 shadow-inner">
+            <span class="text-2xl">⏱️</span>
+          </div>
+          <h3 class="font-extrabold text-base theme-text-primary">Focus Timer</h3>
+          <p class="text-xs theme-text-secondary mt-1 max-w-[220px]">Structured study and break intervals</p>
+        </div>
+
+        <!-- 5. Session History -->
+        <div onclick="navigateTo('history')" role="button" tabindex="0" class="bento-card bento-card-hover p-7 flex flex-col items-center justify-center text-center min-h-[215px] cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl theme-badge-soft flex items-center justify-center mb-3.5 shadow-inner">
+            <span class="text-2xl">📚</span>
+          </div>
+          <h3 class="font-extrabold text-base theme-text-primary">Session History</h3>
+          <p class="text-xs theme-text-secondary mt-1 max-w-[220px]">Search, filter, edit, delete and undo</p>
+        </div>
+
+        <!-- 6. Planner & Tasks -->
+        <div onclick="navigateTo('planner')" role="button" tabindex="0" class="bento-card bento-card-hover p-7 flex flex-col items-center justify-center text-center min-h-[215px] cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl theme-badge-soft flex items-center justify-center mb-3.5 shadow-inner">
+            <span class="text-2xl">🗓️</span>
+          </div>
+          <h3 class="font-extrabold text-base theme-text-primary">Planner & Tasks</h3>
+          <p class="text-xs theme-text-secondary mt-1 max-w-[220px]">Calendar, assessments and task manager</p>
+        </div>
+
+        <!-- 7. Study Notes -->
+        <div onclick="navigateTo('notes')" role="button" tabindex="0" class="bento-card bento-card-hover p-7 flex flex-col items-center justify-center text-center min-h-[215px] cursor-pointer">
+          <div class="w-14 h-14 rounded-2xl theme-badge-soft flex items-center justify-center mb-3.5 shadow-inner">
+            <span class="text-2xl">📝</span>
+          </div>
+          <h3 class="font-extrabold text-base theme-text-primary">Study Notes</h3>
+          <p class="text-xs theme-text-secondary mt-1 max-w-[220px]">Capture concepts, formulas and reminders</p>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: PERFORMANCE DASHBOARD (4-COLUMN BENTO ROW)
+         ===================================================================== -->
+    <section id="view-dashboard" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Card 1: Total study hours (last 7 days) -->
+        <div class="bento-card p-6 min-h-[235px] flex flex-col justify-between">
+          <div class="text-xs font-semibold theme-text-secondary">Total study hours (last 7 days)</div>
+          <div id="dash-hero-duration" class="font-extrabold text-3xl sm:text-4xl theme-text-primary my-2">0m</div>
+          <div id="dash-hero-subhours" class="text-xs theme-text-secondary">0 hours this week</div>
+        </div>
+
+        <!-- Card 2: Study Time by Subject -->
+        <div class="bento-card p-6 min-h-[235px] flex flex-col justify-between">
+          <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5 mb-3">
+            <span>📚</span>
+            <span>Study Time by Subject</span>
+          </div>
+          <div id="dash-subject-bars" class="space-y-2.5 my-auto">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Card 3: Priority subject (weakest) -->
+        <div class="bento-card p-6 min-h-[235px] flex flex-col justify-between">
+          <div class="text-xs font-semibold theme-text-secondary">Priority subject (weakest)</div>
+          <div>
+            <div id="dash-weak-name" class="font-extrabold text-2xl sm:text-3xl theme-text-primary">—</div>
+            <div id="dash-weak-sub" class="text-xs theme-text-secondary mt-1.5">Log a session to find out</div>
+          </div>
+          <div class="h-2"></div>
+        </div>
+
+        <!-- Card 4: Weekly Goal Progress -->
+        <div class="bento-card p-6 min-h-[235px] flex flex-col justify-between">
+          <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5">
+            <span>🎯</span>
+            <span>Weekly Goal Progress</span>
+          </div>
+          <div class="my-auto space-y-2.5">
+            <div style="background-color: var(--accent-soft);" class="w-full h-3 rounded-full overflow-hidden">
+              <div id="dash-goal-bar" class="h-full rounded-full transition-all duration-700" style="width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));"></div>
+            </div>
+            <div id="dash-goal-line1" class="text-xs sm:text-sm font-bold theme-text-primary">0 hours of 10 hours · 0%</div>
+            <div id="dash-goal-line2" class="text-xs sm:text-sm font-bold theme-text-primary">10 hours to go</div>
+            <div id="dash-goal-streak" class="text-xs font-semibold theme-text-secondary pt-1">🔥 Streak: 0 days</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: LOG A SESSION
+         ===================================================================== -->
+    <section id="view-log" class="view-section hidden space-y-6">
+      <div class="bento-card p-6 sm:p-7">
+        <div class="mb-4">
+          <h3 class="font-extrabold text-base theme-text-primary">Log a study session</h3>
+          <p class="text-xs theme-text-secondary mt-0.5">All fields are required. Minutes must be a positive whole number.</p>
+        </div>
+
+        <form id="session-log-form" onsubmit="handleSessionLogSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="log-date-input" class="block text-xs font-semibold theme-text-secondary mb-1.5">Date</label>
+              <input id="log-date-input" type="date" required class="theme-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+            </div>
+
+            <div>
+              <label for="log-subject-input" class="block text-xs font-semibold theme-text-secondary mb-1.5">Subject</label>
+              <input id="log-subject-input" type="text" list="subject-suggestions" maxlength="40" required placeholder="Type or pick any subject (e.g. Economics)" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+              <datalist id="subject-suggestions">
+                <option value="Maths">
+                <option value="English">
+                <option value="Science">
+                <option value="History">
+                <option value="Physics">
+                <option value="Chemistry">
+                <option value="Biology">
+                <option value="Computer Science">
+              </datalist>
+            </div>
+
+            <div>
+              <label for="log-minutes-input" class="block text-xs font-semibold theme-text-secondary mb-1.5">Minutes studied</label>
+              <input id="log-minutes-input" type="number" min="1" max="1440" value="45" required class="theme-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+            </div>
+
+            <div>
+              <label for="log-confidence-input" class="block text-xs font-semibold theme-text-secondary mb-1.5">Confidence (1–5)</label>
+              <select id="log-confidence-input" required class="theme-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm">
+                <option value="">Choose...</option>
+                <option value="1">1 — Struggling</option>
+                <option value="2">2 — Needs revision</option>
+                <option value="3">3 — Okay</option>
+                <option value="4">4 — Good</option>
+                <option value="5">5 — Mastered</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="theme-btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm">
+              Save session
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: PERFORMANCE ANALYSIS
+         ===================================================================== -->
+    <section id="view-analysis" class="view-section hidden space-y-6">
+
+      <!-- Top Row: 4 Analytical Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Time Allocation -->
+        <div class="bento-card p-5">
+          <div class="font-extrabold text-sm theme-text-primary">Time Allocation</div>
+          <div class="text-xs theme-text-secondary mb-3">Minutes per day (7 days)</div>
+          <div id="analysis-daily-bars" style="border-color: var(--border-subtle);" class="h-24 flex items-end justify-between gap-1.5 px-1 pb-2 border-b">
+            <!-- 7 day mini bars -->
+          </div>
+          <div class="grid grid-cols-7 text-center text-[10px] theme-text-secondary mt-1">
+            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          </div>
+          <div id="analysis-weeks-comparison" class="mt-3 space-y-1 text-xs">
+            <!-- Last 4 weeks vs goal -->
+          </div>
+        </div>
+
+        <!-- Subject Ranking -->
+        <div class="bento-card p-5">
+          <div class="font-extrabold text-sm theme-text-primary mb-3">Subject Ranking</div>
+          <div id="analysis-subject-ranking" class="space-y-3">
+            <!-- Ranked list -->
+          </div>
+        </div>
+
+        <!-- Confidence Overview -->
+        <div class="bento-card p-5">
+          <div class="font-extrabold text-sm theme-text-primary mb-3">Confidence Overview</div>
+          <div id="analysis-confidence-overview" class="space-y-3">
+            <!-- Confidence bars -->
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="bento-card p-5">
+          <div class="font-extrabold text-sm theme-text-primary mb-3">Recommendations</div>
+          <div id="analysis-recommendations-list" class="space-y-2.5">
+            <!-- Soft recommendation pills -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Row: 4 KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bento-card p-5 min-h-[150px] flex flex-col justify-between">
+          <div class="text-xs theme-text-secondary">Total study time</div>
+          <div id="analysis-kpi-total" class="font-extrabold text-2xl sm:text-3xl theme-text-primary">0h</div>
+        </div>
+        <div class="bento-card p-5 min-h-[150px] flex flex-col justify-between">
+          <div class="text-xs theme-text-secondary">Average session length</div>
+          <div id="analysis-kpi-avg-len" class="font-extrabold text-2xl sm:text-3xl theme-text-primary">0m</div>
+        </div>
+        <div class="bento-card p-5 min-h-[150px] flex flex-col justify-between">
+          <div class="text-xs theme-text-secondary">Daily average</div>
+          <div id="analysis-kpi-daily-avg" class="font-extrabold text-2xl sm:text-3xl theme-text-primary">0m</div>
+        </div>
+        <div class="bento-card p-5 min-h-[150px] flex flex-col justify-between">
+          <div class="text-xs theme-text-secondary">Most studied subject</div>
+          <div id="analysis-kpi-top-sub" class="font-extrabold text-2xl sm:text-3xl theme-text-primary">—</div>
+        </div>
+      </div>
+
+      <!-- Extended Charts Row (Subject Distribution Donut, 14-Day Trend, Weekday Performance) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="bento-card p-5">
+          <div class="font-extrabold text-sm theme-text-primary mb-3 flex items-center gap-1.5">
+            <span>🍩</span><span>Subject Distribution</span>
+          </div>
+          <div id="analysis-donut-block" class="flex items-center gap-4"></div>
+        </div>
+
+        <div class="bento-card p-5">
+          <div class="font-extrabold text-sm theme-text-primary mb-3 flex items-center gap-1.5">
+            <span>📈</span><span>14-Day Trend</span>
+          </div>
+          <div id="analysis-trend-block"></div>
+        </div>
+
+        <div class="bento-card p-5">
+          <div class="font-extrabold text-sm theme-text-primary mb-3 flex items-center gap-1.5">
+            <span>🗓️</span><span>Weekday Performance</span>
+          </div>
+          <div id="analysis-weekday-block"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: FOCUS TIMER
+         ===================================================================== -->
+    <section id="view-timer" class="view-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Left Card: Timer -->
+        <div class="bento-card p-7 sm:p-8 flex flex-col justify-between min-h-[340px]">
+          <div class="text-center">
+            <div id="timer-sub-label" class="text-xs font-semibold theme-text-secondary flex items-center justify-center gap-1.5">
+              <span>⏱️</span><span>Study time</span>
+            </div>
+            <div id="timer-clock-text" class="font-extrabold text-5xl sm:text-6xl theme-accent-text tracking-tight my-3 font-mono">
+              25:00
+            </div>
+            <div id="timer-cycles-text" class="text-xs font-semibold theme-text-secondary">
+              Cycles done: <span id="timer-cycles-count">0</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+              <button id="btn-timer-start" onclick="toggleTimerStart()" class="theme-btn-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-bold">
+                Start
+              </button>
+              <button onclick="resetFocusTimer()" class="theme-input px-4 py-2 rounded-xl text-xs sm:text-sm font-bold hover:opacity-85 transition-opacity">
+                Reset
+              </button>
+              <button onclick="logTimerToSession()" class="theme-btn-soft px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+                + Log session
+              </button>
+            </div>
+          </div>
+
+          <div style="border-color: var(--border-subtle);" class="grid grid-cols-2 gap-4 pt-6 mt-6 border-t">
+            <div>
+              <label for="input-study-min" class="block text-xs font-semibold theme-text-secondary mb-1.5">Study (min)</label>
+              <input id="input-study-min" type="number" min="1" max="180" value="25" onchange="applyTimerConfig()" class="theme-input w-full px-3.5 py-2 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label for="input-break-min" class="block text-xs font-semibold theme-text-secondary mb-1.5">Break (min)</label>
+              <input id="input-break-min" type="number" min="1" max="60" value="5" onchange="applyTimerConfig()" class="theme-input w-full px-3.5 py-2 rounded-xl text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Daily Motivation -->
+        <div class="bento-card p-7 sm:p-8 flex flex-col justify-between min-h-[340px]">
+          <div class="text-xs font-bold theme-text-primary flex items-center gap-1.5">
+            <span>💪</span><span>Daily motivation</span>
+          </div>
+          <div class="my-auto py-4">
+            <p id="timer-quote-display" class="font-extrabold text-2xl sm:text-3xl theme-text-primary leading-snug">
+              One chapter at a time is still a whole book.
+            </p>
+          </div>
+          <div>
+            <button onclick="cycleTimerQuote()" class="theme-btn-soft px-4 py-2 rounded-xl text-xs font-bold">
+              Another one
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 6: SESSION HISTORY
+         ===================================================================== -->
+    <section id="view-history" class="view-section hidden space-y-6">
+      <div class="bento-card p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span>📖</span>
+            <h3 class="font-extrabold text-base theme-text-primary">Study Records</h3>
+          </div>
+          <button onclick="navigateTo('log')" class="theme-btn-primary px-4 py-1.5 rounded-xl text-xs font-bold">
+            Add
+          </button>
+        </div>
+
+        <!-- Undo / Redo + Search & Filters Row -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-history-undo" onclick="undoHistory()" disabled class="theme-btn-soft px-3.5 py-2 rounded-xl text-xs font-bold disabled:opacity-45">
+            ↶ Undo
+          </button>
+          <button id="btn-history-redo" onclick="redoHistory()" disabled class="theme-btn-soft px-3.5 py-2 rounded-xl text-xs font-bold disabled:opacity-45">
+            ↷ Redo
+          </button>
+
+          <input id="hist-search-input" type="text" oninput="renderHistoryView()" placeholder="Search subject" class="theme-input flex-1 min-w-[160px] px-3.5 py-2 rounded-xl text-xs sm:text-sm" />
+
+          <select id="hist-subject-filter" onchange="renderHistoryView()" class="theme-input px-3.5 py-2 rounded-xl text-xs sm:text-sm">
+            <option value="ALL">All subjects</option>
+          </select>
+
+          <input id="hist-from-date" type="date" onchange="renderHistoryView()" class="theme-input px-3 py-2 rounded-xl text-xs sm:text-sm" />
+          <input id="hist-to-date" type="date" onchange="renderHistoryView()" class="theme-input px-3 py-2 rounded-xl text-xs sm:text-sm" />
+        </div>
+
+        <!-- Records List -->
+        <div id="history-rows-container" class="divide-y" style="border-color: var(--border-subtle);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 7: PLANNER & TASKS
+         ===================================================================== -->
+    <section id="view-planner" class="view-section hidden space-y-6">
+
+      <!-- Top Row: Study Calendar | Selected Day Detail | Task Manager -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- Card 1: Study Calendar -->
+        <div class="bento-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5 mb-3">
+              <span>🗓️</span><span>Study Calendar</span>
+            </div>
+            <div class="flex items-center justify-between mb-3">
+              <button onclick="shiftPlannerMonth(-1)" class="px-2.5 py-1 rounded-lg hover:opacity-75 text-sm font-bold theme-text-primary">‹</button>
+              <span id="planner-month-label" class="font-bold text-sm theme-text-primary">December 2026</span>
+              <button onclick="shiftPlannerMonth(1)" class="px-2.5 py-1 rounded-lg hover:opacity-75 text-sm font-bold theme-text-primary">›</button>
+            </div>
+            <div class="grid grid-cols-7 text-center text-[11px] font-semibold theme-text-secondary mb-1.5">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div id="planner-calendar-cells" class="grid grid-cols-7 gap-1 text-center text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-[11px] theme-text-secondary mt-4 pt-2">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span> Studied</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Test</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Plan</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Selected Date Sessions & Events -->
+        <div class="bento-card p-6 flex flex-col justify-between">
+          <div>
+            <h3 id="planner-selected-date-title" class="font-extrabold text-sm theme-text-primary mb-3">Sunday, Dec 13</h3>
+            <div id="planner-day-items" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <form onsubmit="handleAddDayPlan(event)" class="flex gap-2 mt-5 pt-3">
+            <input id="planner-event-input" type="text" required placeholder="Add an important event or deadline..." class="theme-input flex-1 px-3.5 py-2 rounded-xl text-xs" />
+            <button type="submit" class="theme-btn-primary px-4 py-2 rounded-xl text-xs font-bold shrink-0">
+              Add
+            </button>
+          </form>
+        </div>
+
+        <!-- Card 3: Task Manager -->
+        <div class="bento-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5">
+                <span>☑️</span><span>Task Manager</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-tasks-undo" onclick="undoTasks()" disabled class="theme-btn-soft px-2.5 py-1 rounded-lg text-[11px] font-bold disabled:opacity-40">↶ Undo</button>
+                <button id="btn-tasks-redo" onclick="redoTasks()" disabled class="theme-btn-soft px-2.5 py-1 rounded-lg text-[11px] font-bold disabled:opacity-40">↷ Redo</button>
+              </div>
+            </div>
+
+            <form onsubmit="handlePlannerTaskAdd(event)" class="flex gap-2 mb-4">
+              <input id="planner-task-input" type="text" required placeholder="Add a task..." class="theme-input flex-1 px-3.5 py-2 rounded-xl text-xs" />
+              <button type="submit" class="theme-btn-primary px-4 py-2 rounded-xl text-xs font-bold shrink-0">
+                Add
+              </button>
+            </form>
+
+            <div id="planner-task-list" class="space-y-2 max-h-44 overflow-y-auto">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          <div class="h-2"></div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Row: Upcoming Assessments | Upcoming Schedule -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- Upcoming Assessments -->
+        <div class="bento-card p-6 space-y-4">
+          <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5">
+            <span>🎓</span><span>Upcoming Assessments</span>
+          </div>
+          <div id="planner-assessments-list" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+          <form onsubmit="handleAddAssessment(event)" class="space-y-3 pt-1">
+            <input id="assess-name-input" type="text" required placeholder="Test name" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+            <input id="assess-date-input" type="date" required class="theme-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+            <button type="submit" class="theme-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+              Add test
+            </button>
+          </form>
+        </div>
+
+        <!-- Upcoming Schedule -->
+        <div class="bento-card p-6 min-h-[210px]">
+          <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5 mb-4">
+            <span>🗓️</span><span>Upcoming Schedule</span>
+          </div>
+          <div id="planner-schedule-list" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 8: STUDY NOTES
+         ===================================================================== -->
+    <section id="view-notes" class="view-section hidden space-y-6">
+      <div class="bento-card p-6 sm:p-7 space-y-5">
+        <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5">
+          <span>📝</span><span>Study Notes</span>
+        </div>
+
+        <form onsubmit="handleSaveStudyNote(event)" class="space-y-3.5">
+          <textarea id="study-note-textarea" rows="3" required placeholder="Record a key concept, formula or reminder..." class="theme-input w-full px-4 py-3 rounded-xl text-xs sm:text-sm"></textarea>
+          <button type="submit" class="theme-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+            Save note
+          </button>
+        </form>
+
+        <!-- Notes Filter Bar -->
+        <div style="border-color: var(--border-subtle);" class="flex flex-wrap items-center gap-2.5 pt-3 border-t">
+          <input id="notes-search-input" type="text" oninput="renderNotesView()" placeholder="Search notes..." class="theme-input flex-1 min-w-[160px] px-3.5 py-2 rounded-xl text-xs sm:text-sm" />
+          <select id="notes-pin-filter" onchange="renderNotesView()" class="theme-input px-3.5 py-2 rounded-xl text-xs sm:text-sm">
+            <option value="ALL">All notes</option>
+            <option value="PINNED">📌 Pinned only</option>
+            <option value="UNPINNED">Unpinned only</option>
+          </select>
+          <input id="notes-date-filter" type="date" onchange="renderNotesView()" class="theme-input px-3 py-2 rounded-xl text-xs sm:text-sm" />
+        </div>
+
+        <div id="study-notes-feed" class="space-y-3 pt-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 9: SETTINGS & PREFERENCES
+         ===================================================================== -->
+    <section id="view-settings" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- Left: Profile -->
+        <div class="bento-card p-6 space-y-4">
+          <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5">
+            <span>👤</span><span>Profile</span>
+          </div>
+          <div>
+            <label for="pref-name" class="block text-xs theme-text-secondary mb-1">Name</label>
+            <input id="pref-name" type="text" placeholder="Enter your name" oninput="liveUpdatePrefs()" class="theme-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label for="pref-class" class="block text-xs theme-text-secondary mb-1">Class</label>
+            <input id="pref-class" type="text" placeholder="e.g. 10, 12, Year 1" oninput="liveUpdatePrefs()" class="theme-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+
+        <!-- Middle: Goals & Appearance -->
+        <div class="bento-card p-6 space-y-4">
+          <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5">
+            <span>🎯</span><span>Goals & Appearance</span>
+          </div>
+
+          <div>
+            <label for="pref-goal-hours" class="block text-xs theme-text-secondary mb-1">Study hours per week</label>
+            <input id="pref-goal-hours" type="number" min="1" max="120" step="0.5" onchange="liveUpdatePrefs()" class="theme-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+
+          <div>
+            <label for="pref-palette-select" class="block text-xs theme-text-secondary mb-1">Botanical Theme</label>
+            <select id="pref-palette-select" onchange="liveUpdatePrefs()" class="theme-input w-full px-3.5 py-2 rounded-xl text-sm">
+              <option value="leaf">🌿 Leaf (Green)</option>
+              <option value="lavender">💜 Lavender (Purple)</option>
+              <option value="cherry">🌸 Cherry Blossom (Baby Pink)</option>
+              <option value="sunflower">🌻 Sunflower (Butter Yellow)</option>
+              <option value="bluebell">🔔 Bluebell (Blue)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pref-theme-select" class="block text-xs theme-text-secondary mb-1">Mode</label>
+            <select id="pref-theme-select" onchange="liveUpdatePrefs()" class="theme-input w-full px-3.5 py-2 rounded-xl text-sm">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pref-font-slider" class="block text-xs theme-text-secondary mb-1">Font size:</label>
+            <div id="pref-font-val" class="text-xs font-bold theme-text-primary mb-1">16</div>
+            <div class="text-[11px] theme-text-secondary mb-1.5">px</div>
+            <input id="pref-font-slider" type="range" min="13" max="20" step="1" value="16" oninput="liveUpdatePrefs()" class="w-full green-slider cursor-pointer" />
+          </div>
+
+          <label class="flex items-center gap-2.5 pt-1 text-xs font-medium theme-text-primary cursor-pointer">
+            <input id="pref-streak-reminder" type="checkbox" checked onchange="liveUpdatePrefs()" class="w-4 h-4 theme-checkbox rounded" />
+            <span>Daily streak reminder</span>
+          </label>
+
+          <div class="pt-1">
+            <label for="pref-gemini-key" class="block text-xs theme-text-secondary mb-1">Gemini API Key (optional, saved locally)</label>
+            <input id="pref-gemini-key" type="password" placeholder="AIza... (optional for live AI)" oninput="liveUpdatePrefs()" class="theme-input w-full px-3.5 py-2 rounded-xl text-xs" />
+          </div>
+        </div>
+
+        <!-- Right: Data Management -->
+        <div class="bento-card p-6 space-y-4">
+          <div class="font-extrabold text-sm theme-text-primary flex items-center gap-1.5">
+            <span>💾</span><span>Data Management</span>
+          </div>
+          <p class="text-xs theme-text-secondary leading-relaxed">
+            Everything is stored only in this browser. Sample data is fictional.
+          </p>
+          <div class="space-y-2.5 pt-1">
+            <button onclick="restoreSampleDataAction()" class="theme-btn-soft w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold">
+              Load sample data
+            </button>
+            <button onclick="eraseAllDataAction()" class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-[#fff1f2] hover:bg-[#ffe4e6] text-[#e11d48] border border-[#fecdd3] transition-colors">
+              Erase everything
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       EDIT SESSION MODAL
+       ===================================================================== -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bento-card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base theme-text-primary">Edit Study Session</h3>
+        <button onclick="closeEditModal()" class="text-sm font-bold px-2 py-1 rounded-lg hover:opacity-75 theme-text-primary">✕</button>
+      </div>
+      <form onsubmit="handleSaveEditedSession(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-row-id" />
+        <div>
+          <label class="block text-xs font-semibold theme-text-secondary mb-1">Date</label>
+          <input id="edit-row-date" type="date" required class="theme-input w-full px-3 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold theme-text-secondary mb-1">Subject</label>
+          <input id="edit-row-subject" type="text" required class="theme-input w-full px-3 py-2 rounded-xl text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold theme-text-secondary mb-1">Minutes</label>
+            <input id="edit-row-minutes" type="number" min="1" max="1440" required class="theme-input w-full px-3 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold theme-text-secondary mb-1">Confidence (1–5)</label>
+            <select id="edit-row-confidence" class="theme-input w-full px-3 py-2 rounded-xl text-sm">
+              <option value="1">1 ★</option>
+              <option value="2">2 ★</option>
+              <option value="3">3 ★</option>
+              <option value="4">4 ★</option>
+              <option value="5">5 ★</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="theme-btn-soft px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+          <button type="submit" class="theme-btn-primary px-4 py-2 rounded-xl text-xs font-bold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING CHATBOT ("Study Assistant")
+       ===================================================================== -->
+  <div style="position: fixed; bottom: 22px; right: 22px; z-index: 9999;" class="flex flex-col items-end">
+    <div id="assistant-drawer" style="border-color: var(--border-subtle);" class="hidden mb-3 w-[90vw] sm:w-[350px] bento-card overflow-hidden shadow-2xl border">
+      <div class="hero-green-banner rounded-none px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-extrabold text-sm">
+          <span>✨</span>
+          <span>Study Assistant</span>
+        </div>
+        <button onclick="toggleAssistantDrawer()" class="opacity-85 hover:opacity-100 text-sm font-bold px-1.5">✕</button>
+      </div>
+
+      <div id="assistant-messages" style="background-color: var(--bg-canvas);" class="p-4 space-y-2.5 max-h-64 overflow-y-auto text-xs">
+        <div style="background-color: var(--bg-card); border-color: var(--border-subtle);" class="p-3 rounded-xl border theme-text-primary leading-relaxed">
+          Hi! I'm your Study Assistant. Ask "how is my progress?", "weakest subject" or a quick doubt like "Pythagoras".
+        </div>
+      </div>
+
+      <form onsubmit="handleAssistantSend(event)" style="background-color: var(--bg-card); border-color: var(--border-subtle);" class="p-3 border-t flex gap-2">
+        <input id="assistant-input" type="text" required placeholder="Ask about progress or a doubt..." class="theme-input flex-1 px-3 py-2 rounded-xl text-xs" />
+        <button type="submit" class="theme-btn-primary px-4 py-2 rounded-xl text-xs font-bold shrink-0">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <button onclick="toggleAssistantDrawer()" aria-label="Study Assistant" class="theme-btn-primary w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const KEYS = {
+      LOGS: 'ss_v2_logs',
+      PREFS: 'ss_v2_prefs',
+      TASKS: 'ss_v2_tasks',
+      TESTS: 'ss_v2_tests',
+      PLANS: 'ss_v2_plans',
+      NOTES: 'ss_v2_notes'
+    };
+
+    const QUOTES = [
+      { main: 'The best time to revise was yesterday. The next best is now.', sub: 'Now every day. Keep going!' },
+      { main: 'Small daily improvements over time lead to stunning results.', sub: 'Consistency beats intensity.' },
+      { main: 'One chapter at a time is still a whole book.', sub: 'Steady progress every single day.' },
+      { main: 'Focus on understanding one concept deeply rather than rushing ten.', sub: 'Clarity creates confidence.' }
+    ];
+
+    const SUB_COLORS = {
+      'Maths': '#2563EB',
+      'Mathematics': '#2563EB',
+      'English': '#F59E0B',
+      'Science': '#10B981',
+      'History': '#EA580C',
+      'Physics': '#7C3AED',
+      'Chemistry': '#0891B2',
+      'Biology': '#059669'
+    };
+
+    function colorForSubject(name) {
+      if (SUB_COLORS[name]) return SUB_COLORS[name];
+      const palette = ['#2563EB', '#F59E0B', '#10B981', '#F97316', '#7C3AED', '#0891B2'];
+      let h = 0;
+      for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
+      return palette[Math.abs(h) % palette.length];
+    }
+
+    function isoDay(offset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseIso(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function dayDiff(aStr, bStr) {
+      return Math.round((parseIso(bStr) - parseIso(aStr)) / 86400000);
+    }
+
+    function formatMinsShort(totalMins) {
+      const m = Math.max(0, Math.round(totalMins));
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      if (h === 0) return `${rem}m`;
+      if (rem === 0) return `${h}h`;
+      return `${h}h ${rem}m`;
+    }
+
+    function greetingPrefix() {
+      const hr = new Date().getHours();
+      if (hr < 12) return 'Good morning';
+      if (hr < 17) return 'Good afternoon';
+      return 'Good evening';
+    }
+
+    let state = {
+      view: 'home',
+      homeScrollY: 0,
+      quoteIdx: 0,
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      selectedDate: isoDay(0),
+      prefs: {
+        name: '',
+        studentClass: '',
+        weeklyGoalHours: 10,
+        palette: 'leaf',
+        theme: 'light',
+        fontSize: 16,
+        streakReminder: true,
+        geminiApiKey: ''
+      },
+      logs: [],
+      tasks: [],
+      tests: [],
+      plans: [],
+      notes: []
+    };
+
+    let logsUndo = [], logsRedo = [];
+    let tasksUndo = [], tasksRedo = [];
+    let chatHistory = [];
+
+    function sampleDataset() {
+      return {
+        logs: [
+          { id: 's1', date: isoDay(0), subject: 'Maths', minutes: 70, confidence: 4 },
+          { id: 's2', date: isoDay(-1), subject: 'Maths', minutes: 60, confidence: 3 },
+          { id: 's3', date: isoDay(-1), subject: 'English', minutes: 40, confidence: 5 },
+          { id: 's4', date: isoDay(-2), subject: 'Maths', minutes: 45, confidence: 4 },
+          { id: 's5', date: isoDay(-3), subject: 'History', minutes: 35, confidence: 3 },
+          { id: 's6', date: isoDay(-4), subject: 'Science', minutes: 50, confidence: 2 },
+          { id: 's7', date: isoDay(-5), subject: 'English', minutes: 55, confidence: 4 },
+          { id: 's8', date: isoDay(-6), subject: 'Science', minutes: 30, confidence: 2 }
+        ],
+        tasks: [],
+        tests: [],
+        plans: [],
+        notes: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const p = localStorage.getItem(KEYS.PREFS);
+        if (p) state.prefs = { ...state.prefs, ...JSON.parse(p) };
+
+        const rawLogs = localStorage.getItem(KEYS.LOGS);
+        if (rawLogs !== null) {
+          state.logs = JSON.parse(rawLogs);
+          state.tasks = JSON.parse(localStorage.getItem(KEYS.TASKS) || '[]');
+          state.tests = JSON.parse(localStorage.getItem(KEYS.TESTS) || '[]');
+          state.plans = JSON.parse(localStorage.getItem(KEYS.PLANS) || '[]');
+          state.notes = JSON.parse(localStorage.getItem(KEYS.NOTES) || '[]');
+        } else {
+          // Starts clean with 0m like the start of the video; "Load sample data" populates the sample set
+          state.logs = [];
+          state.tasks = [];
+          state.tests = [];
+          state.plans = [];
+          state.notes = [];
+          saveState();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(KEYS.PREFS, JSON.stringify(state.prefs));
+        localStorage.setItem(KEYS.LOGS, JSON.stringify(state.logs));
+        localStorage.setItem(KEYS.TASKS, JSON.stringify(state.tasks));
+        localStorage.setItem(KEYS.TESTS, JSON.stringify(state.tests));
+        localStorage.setItem(KEYS.PLANS, JSON.stringify(state.plans));
+        localStorage.setItem(KEYS.NOTES, JSON.stringify(state.notes));
+      } catch (e) {}
+    }
+
+    const VIEW_TITLES = {
+      dashboard: 'Performance Dashboard',
+      log: 'Log a Session',
+      analysis: 'Performance Analysis',
+      timer: 'Focus Timer',
+      history: 'Session History',
+      planner: 'Planner & Tasks',
+      notes: 'Study Notes',
+      settings: 'Settings & Preferences'
+    };
+
+    function navigateTo(targetView) {
+      if (state.view === 'home' && targetView !== 'home') {
+        state.homeScrollY = window.scrollY;
+      }
+      const prev = state.view;
+      state.view = targetView;
+
+      ['home', 'dashboard', 'log', 'analysis', 'timer', 'history', 'planner', 'notes', 'settings'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== targetView);
+      });
+
+      const banner = document.getElementById('subpage-banner');
+      if (targetView === 'home') {
+        banner.classList.add('hidden');
+        requestAnimationFrame(() => window.scrollTo({ top: state.homeScrollY, behavior: 'instant' }));
+      } else {
+        banner.classList.remove('hidden');
+        document.getElementById('subpage-banner-title').textContent = VIEW_TITLES[targetView] || 'StudySprint';
+        if (prev === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      renderAll();
+    }
+
+    function computeMetrics() {
+      const today = isoDay(0);
+      const weekLogs = state.logs.filter(l => {
+        const diff = dayDiff(l.date, today);
+        return diff >= 0 && diff <= 6;
+      });
+
+      const weekMins = weekLogs.reduce((acc, l) => acc + Number(l.minutes), 0);
+      const weekHours = weekMins / 60;
+      const goalHours = Math.max(0.5, Number(state.prefs.weeklyGoalHours) || 10);
+      const goalPct = Math.min(100, Math.round((weekHours / goalHours) * 100));
+      const hoursToGo = Math.max(0, +(goalHours - weekHours).toFixed(1));
+
+      const subAgg = {};
+      state.logs.forEach(l => {
+        if (!subAgg[l.subject]) {
+          subAgg[l.subject] = {
+            subject: l.subject,
+            totalMins: 0,
+            weekMins: 0,
+            confSum: 0,
+            count: 0,
+            lastDate: l.date
+          };
+        }
+        const item = subAgg[l.subject];
+        item.totalMins += Number(l.minutes);
+        item.confSum += Number(l.confidence);
+        item.count += 1;
+        if (l.date > item.lastDate) item.lastDate = l.date;
+        const d = dayDiff(l.date, today);
+        if (d >= 0 && d <= 6) item.weekMins += Number(l.minutes);
+      });
+
+      const subjects = Object.values(subAgg).map(s => ({
+        ...s,
+        avgConf: +(s.confSum / s.count).toFixed(1),
+        daysAgo: dayDiff(s.lastDate, today)
+      }));
+
+      const weakest = [...subjects].sort((a, b) => a.avgConf - b.avgConf || a.totalMins - b.totalMins)[0] || null;
+
+      // Streak calculation
+      const dateSet = new Set(state.logs.map(l => l.date));
+      let streak = 0;
+      let offset = dateSet.has(today) ? 0 : -1;
+      while (dateSet.has(isoDay(offset))) {
+        streak++;
+        offset--;
+      }
+
+      return { today, weekLogs, weekMins, weekHours, goalHours, goalPct, hoursToGo, subjects, weakest, streak };
+    }
+
+    function renderAll() {
+      const m = computeMetrics();
+
+      // Header & Theme & Palette & Font
+      const activePalette = state.prefs.palette || 'leaf';
+      const prevPalette = document.documentElement.getAttribute('data-palette');
+      document.documentElement.setAttribute('data-palette', activePalette);
+      if (prevPalette !== activePalette) spawnLeaves();
+
+      document.documentElement.classList.toggle('dark', state.prefs.theme === 'dark');
+      document.documentElement.style.setProperty('--base-font-size', `${state.prefs.fontSize || 16}px`);
+
+      const displayName = state.prefs.name || 'Student';
+      const displayClass = state.prefs.studentClass || '';
+      document.getElementById('header-greeting').textContent =
+        `${greetingPrefix()}, ${displayName}${displayClass ? ` · Class ${displayClass}` : ''}`;
+      document.getElementById('header-pill-user').textContent =
+        `${displayName}${displayClass ? ` · ${displayClass}` : ''}`;
+      document.getElementById('header-streak-num').textContent = m.streak;
+      document.getElementById('header-avatar-circle').textContent = displayName.charAt(0).toUpperCase();
+
+      // Quote
+      const q = QUOTES[state.quoteIdx % QUOTES.length];
+      document.getElementById('home-quote-main').textContent = q.main;
+      document.getElementById('home-quote-sub').textContent = q.sub;
+
+      // Smart Alerts
+      renderSmartAlerts(m);
+
+      // Dashboard
+      renderDashboard(m);
+
+      // Analysis
+      renderAnalysis(m);
+
+      // History
+      renderHistoryView();
+
+      // Planner & Tasks
+      renderPlannerView();
+
+      // Notes
+      renderNotesView();
+
+      // Settings sync
+      syncSettingsInputs();
+    }
+
+    function cycleDailyQuote() {
+      state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+      renderAll();
+    }
+
+    function renderSmartAlerts(m) {
+      const box = document.getElementById('home-smart-alerts');
+      const alerts = [];
+
+      if (state.logs.length === 0) {
+        alerts.push({
+          bg: 'bg-[#e7f8ee] dark:bg-emerald-500/15 border-[#c8eed7] dark:border-emerald-400/20 text-[#1b7a43] dark:text-emerald-200',
+          text: 'Log your first session to unlock smart alerts.'
+        });
+        alerts.push({
+          bg: 'bg-[#fceae9] dark:bg-rose-500/15 border-[#f7cfcd] dark:border-rose-400/20 text-[#b43636] dark:text-rose-200',
+          text: `You're ${m.goalHours} hours short of this week's target.`
+        });
+      } else {
+        m.subjects
+          .filter(s => s.daysAgo >= 3)
+          .sort((a, b) => b.daysAgo - a.daysAgo)
+          .forEach(s => {
+            alerts.push({
+              bg: 'bg-[#fcf3e3] dark:bg-amber-500/15 border-[#f6e0ba] dark:border-amber-400/20 text-[#9a5b13] dark:text-amber-200',
+              text: `You haven't studied ${s.subject} for ${s.daysAgo} days. Time to revise it!`
+            });
+          });
+
+        if (m.hoursToGo > 0) {
+          alerts.push({
+            bg: 'bg-[#fceae9] dark:bg-rose-500/15 border-[#f7cfcd] dark:border-rose-400/20 text-[#b43636] dark:text-rose-200',
+            text: `You're ${m.hoursToGo} hours short of this week's target.`
+          });
+        }
+
+        if (m.weakest && m.weakest.avgConf <= 3) {
+          alerts.push({
+            bg: 'bg-[#f4f7f2] dark:bg-emerald-500/10 border-[#e2eae0] dark:border-emerald-400/20 text-[#2b543b] dark:text-emerald-200',
+            text: `${m.weakest.subject} confidence averages ${m.weakest.avgConf.toFixed(1)}/5. Plan a revision block.`
+          });
+        }
+      }
+
+      box.innerHTML = alerts.map(a => `
+        <div class="px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium ${a.bg}">
+          ${a.text}
+        </div>
+      `).join('');
+    }
+
+    function renderDashboard(m) {
+      document.getElementById('dash-hero-duration').textContent = formatMinsShort(m.weekMins);
+      document.getElementById('dash-hero-subhours').textContent = `${m.weekHours.toFixed(1).replace(/\.0$/, '')} hours this week`;
+
+      const barsEl = document.getElementById('dash-subject-bars');
+      const weekSubMap = {};
+      m.weekLogs.forEach(l => {
+        weekSubMap[l.subject] = (weekSubMap[l.subject] || 0) + Number(l.minutes);
+      });
+      const entries = Object.entries(weekSubMap).sort((a, b) => b[1] - a[1]);
+
+      if (entries.length === 0) {
+        barsEl.innerHTML = `<div class="text-xs theme-text-secondary">No sessions in the last 7 days.</div>`;
+      } else {
+        const maxM = Math.max(...entries.map(e => e[1]), 1);
+        barsEl.innerHTML = entries.map(([sub, mins]) => {
+          const pct = Math.max(12, Math.round((mins / maxM) * 100));
+          const col = colorForSubject(sub);
+          return `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold theme-text-primary w-16 truncate">${esc(sub)}</span>
+              <div style="background-color: var(--accent-soft);" class="flex-1 h-2 rounded-full overflow-hidden">
+                <div class="h-full rounded-full" style="width:${pct}%; background:${col};"></div>
+              </div>
+              <span class="text-[11px] theme-text-secondary w-12 text-right font-mono">${formatMinsShort(mins)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const weakName = document.getElementById('dash-weak-name');
+      const weakSub = document.getElementById('dash-weak-sub');
+      if (m.weakest) {
+        weakName.textContent = m.weakest.subject;
+        weakSub.textContent = `Lowest confidence: ${m.weakest.avgConf}/5`;
+      } else {
+        weakName.textContent = '—';
+        weakSub.textContent = 'Log a session to find out';
+      }
+
+      const goalBar = document.getElementById('dash-goal-bar');
+      if (goalBar) goalBar.style.width = `${m.goalPct}%`;
+      document.getElementById('dash-goal-line1').textContent =
+        `${m.weekHours.toFixed(1).replace(/\.0$/, '')} hours of ${m.goalHours} hours · ${m.goalPct}%`;
+      document.getElementById('dash-goal-line2').textContent =
+        `${m.hoursToGo} hours to go`;
+      document.getElementById('dash-goal-streak').textContent =
+        `🔥 Streak: ${m.streak} days`;
+    }
+
+    function isValidCalendarDate(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      if (y < 2000 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+      const dt = new Date(y, m - 1, d);
+      return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+    }
+
+    function updateSubjectDatalist() {
+      const dl = document.getElementById('subject-suggestions');
+      if (!dl) return;
+      const defaults = ['Maths', 'English', 'Science', 'History', 'Physics', 'Chemistry', 'Biology', 'Computer Science'];
+      const merged = [...new Set([...defaults, ...state.logs.map(l => l.subject)])];
+      dl.innerHTML = merged.map(s => `<option value="${esc(s)}">`).join('');
+    }
+
+    function handleSessionLogSubmit(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById('log-date-input').value;
+      const rawSub = document.getElementById('log-subject-input').value.trim().replace(/\s+/g, ' ');
+      const minsVal = Number(document.getElementById('log-minutes-input').value);
+      const confVal = Number(document.getElementById('log-confidence-input').value);
+
+      if (!dateVal || !isValidCalendarDate(dateVal)) {
+        toast('Please enter a valid calendar date.', 'error');
+        return;
+      }
+      if (dateVal > isoDay(0)) {
+        toast('Study date cannot be in the future.', 'error');
+        return;
+      }
+      if (dayDiff(dateVal, isoDay(0)) > 3650) {
+        toast('Date is too far in the past.', 'error');
+        return;
+      }
+      if (!rawSub) {
+        toast('Subject cannot be blank.', 'error');
+        return;
+      }
+      if (!Number.isInteger(minsVal) || minsVal <= 0 || minsVal > 1440) {
+        toast('Minutes must be a whole number between 1 and 1440.', 'error');
+        return;
+      }
+      if (confVal < 1 || confVal > 5) {
+        toast('Please select a confidence rating from 1 to 5.', 'error');
+        return;
+      }
+
+      const existing = state.logs.find(l => l.subject.toLowerCase() === rawSub.toLowerCase());
+      const subjectVal = existing ? existing.subject : rawSub;
+
+      pushLogsUndo();
+      state.logs.unshift({
+        id: 's_' + Date.now(),
+        date: dateVal,
+        subject: subjectVal,
+        minutes: minsVal,
+        confidence: confVal
+      });
+      saveState();
+      updateSubjectDatalist();
+      document.getElementById('log-subject-input').value = '';
+      document.getElementById('log-confidence-input').value = '';
+      toast(`Saved ${minsVal}m of ${subjectVal}`);
+      navigateTo('dashboard');
+    }
+
+    function renderAnalysis(m) {
+      // 7-day vertical mini bar chart (Mo..Su)
+      const dailyEl = document.getElementById('analysis-daily-bars');
+      const dayTotals = [0, 0, 0, 0, 0, 0, 0];
+      m.weekLogs.forEach(l => {
+        const idx = (parseIso(l.date).getDay() + 6) % 7; // Mon=0..Sun=6
+        dayTotals[idx] += Number(l.minutes);
+      });
+      const maxDay = Math.max(...dayTotals, 30);
+      dailyEl.innerHTML = dayTotals.map(val => {
+        const hPct = Math.max(8, Math.round((val / maxDay) * 100));
+        return `<div class="w-4 rounded-t-md transition-all" style="height:${hPct}%; background-color: var(--accent-primary);" title="${val}m"></div>`;
+      }).join('');
+
+      // Last 4 weeks vs goal
+      const weeksCompEl = document.getElementById('analysis-weeks-comparison');
+      const labels = ['3 wk ago', '2 wk ago', '1 wk ago', 'This week'];
+      const vals = [0, 0, 0, m.weekHours];
+      weeksCompEl.innerHTML = labels.map((lbl, i) => `
+        <div class="flex items-center justify-between text-xs py-0.5">
+          <span class="theme-text-secondary">${lbl}</span>
+          <span class="font-bold theme-text-primary">${vals[i].toFixed(1).replace(/\.0$/, '')} hours</span>
+        </div>
+      `).join('');
+
+      // Subject Ranking (strongest confidence to weakest)
+      const rankEl = document.getElementById('analysis-subject-ranking');
+      const ranked = [...m.subjects].sort((a, b) => b.avgConf - a.avgConf || b.totalMins - a.totalMins);
+      if (ranked.length === 0) {
+        rankEl.innerHTML = `<div class="text-xs theme-text-secondary">No subject data yet.</div>`;
+      } else {
+        rankEl.innerHTML = ranked.map((s, i) => `
+          <div class="flex items-start gap-2.5">
+            <span class="text-xs font-extrabold theme-accent-text mt-0.5">${i + 1}</span>
+            <div>
+              <div class="text-xs font-extrabold theme-text-primary">${esc(s.subject)}</div>
+              <div class="text-[11px] theme-text-secondary">avg ${s.avgConf.toFixed(1)}/5 · ${formatMinsShort(s.totalMins)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Confidence Overview bars
+      const confEl = document.getElementById('analysis-confidence-overview');
+      const confList = [...m.subjects].sort((a, b) => b.avgConf - a.avgConf);
+      if (confList.length === 0) {
+        confEl.innerHTML = `<div class="text-xs theme-text-secondary">No confidence ratings yet.</div>`;
+      } else {
+        confEl.innerHTML = confList.map(s => {
+          const pct = Math.min(100, Math.round((s.avgConf / 5) * 100));
+          return `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold theme-text-primary w-16 truncate">${esc(s.subject)}</span>
+              <div style="background-color: var(--accent-soft);" class="flex-1 h-2 rounded-full overflow-hidden">
+                <div class="h-full rounded-full" style="width:${pct}%; background-color: var(--accent-primary);"></div>
+              </div>
+              <span class="text-[11px] theme-text-secondary font-mono">${s.avgConf.toFixed(1)}/5</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Recommendations pills
+      const recEl = document.getElementById('analysis-recommendations-list');
+      const recs = [];
+      if (m.weakest) {
+        recs.push(`Revise ${m.weakest.subject} next: it has your lowest confidence (${m.weakest.avgConf.toFixed(1)}/5).`);
+      }
+      m.subjects.filter(s => s.daysAgo >= 3).forEach(s => {
+        recs.push(`${s.subject} hasn't been studied for ${s.daysAgo} days. Add a short session.`);
+      });
+      if (m.hoursToGo > 0) {
+        recs.push(`You need ${m.hoursToGo} more hours this week. Try ${Math.max(15, Math.round((m.hoursToGo * 60) / 3))}m a day for the next 3 days.`);
+      }
+      if (recs.length === 0) {
+        recs.push('Log study sessions to unlock tailored revision recommendations.');
+      }
+      recEl.innerHTML = recs.map(r => `
+        <div class="theme-subcard p-3 rounded-xl text-xs leading-relaxed">
+          ${esc(r)}
+        </div>
+      `).join('');
+
+      // Bottom 4 KPI cards
+      const totalMins = state.logs.reduce((acc, l) => acc + Number(l.minutes), 0);
+      document.getElementById('analysis-kpi-total').textContent = `${(totalMins / 60).toFixed(1).replace(/\.0$/, '')} hours`;
+      const avgLen = state.logs.length ? Math.round(totalMins / state.logs.length) : 0;
+      document.getElementById('analysis-kpi-avg-len').textContent = `${avgLen}m`;
+      document.getElementById('analysis-kpi-daily-avg').textContent = `${Math.round(m.weekMins / 7)}m`;
+      const topSub = [...m.subjects].sort((a, b) => b.totalMins - a.totalMins)[0];
+      document.getElementById('analysis-kpi-top-sub').textContent = topSub ? topSub.subject : '—';
+
+      // Subject Distribution Donut
+      const donutEl = document.getElementById('analysis-donut-block');
+      if (totalMins === 0) {
+        donutEl.innerHTML = `<div class="text-xs text-[#648270]">No data yet.</div>`;
+      } else {
+        const sortedSubs = [...m.subjects].sort((a, b) => b.totalMins - a.totalMins);
+        const circ = 2 * Math.PI * 34;
+        let offset = 0;
+        const svgSegs = sortedSubs.map(s => {
+          const frac = s.totalMins / totalMins;
+          const len = frac * circ;
+          const seg = `<circle cx="45" cy="45" r="34" fill="transparent" stroke="${colorForSubject(s.subject)}" stroke-width="12" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" />`;
+          offset += len;
+          return seg;
+        }).join('');
+        donutEl.innerHTML = `
+          <svg viewBox="0 0 90 90" class="w-24 h-24 -rotate-90 shrink-0">${svgSegs}</svg>
+          <div class="space-y-1.5 flex-1 text-xs">
+            ${sortedSubs.map(s => `
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 font-bold"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:${colorForSubject(s.subject)}"></i>${esc(s.subject)}</span>
+                <span class="text-[#648270] font-mono">${Math.round((s.totalMins / totalMins) * 100)}% · ${formatMinsShort(s.totalMins)}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // 14-Day Trend
+      const trendEl = document.getElementById('analysis-trend-block');
+      const last14 = [];
+      for (let i = 13; i >= 0; i--) {
+        const dStr = isoDay(-i);
+        const sum = state.logs.filter(l => l.date === dStr).reduce((a, b) => a + Number(b.minutes), 0);
+        last14.push(sum);
+      }
+      const peak14 = Math.max(...last14, 1);
+      trendEl.innerHTML = `
+        <div class="text-xs font-bold theme-text-primary mb-2">Peak: ${formatMinsShort(peak14)}</div>
+        <svg viewBox="0 0 220 70" class="w-full h-20">
+          <polyline fill="none" stroke="var(--accent-primary)" stroke-width="2.5" points="${last14.map((v, idx) => `${(idx / 13) * 204 + 8},${60 - (v / peak14) * 48}`).join(' ')}" />
+        </svg>
+      `;
+
+      // Weekday Performance (Su..Sa)
+      const wkEl = document.getElementById('analysis-weekday-block');
+      const wkNames = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+      const wkVals = [0, 0, 0, 0, 0, 0, 0];
+      state.logs.forEach(l => {
+        wkVals[parseIso(l.date).getDay()] += Number(l.minutes);
+      });
+      const wkMax = Math.max(...wkVals, 1);
+      wkEl.innerHTML = `
+        <div class="h-20 flex items-end justify-between gap-2 pt-2">
+          ${wkVals.map((v, i) => `
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-3.5 rounded-t-md" style="height:${Math.max(6, Math.round((v / wkMax) * 60))}px; background-color: var(--accent-primary);"></div>
+              <span class="text-[10px] theme-text-secondary">${wkNames[i]}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Focus Timer Logic (No UI click sound; chime only when timer hits 0)
+    let timerObj = {
+      mode: 'study',
+      totalSec: 25 * 60,
+      remSec: 25 * 60,
+      cycles: 0,
+      running: false,
+      handle: null
+    };
+
+    function playCompletionChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.52);
+      } catch (e) {}
+    }
+
+    function refreshTimerUI() {
+      const m = String(Math.floor(timerObj.remSec / 60)).padStart(2, '0');
+      const s = String(timerObj.remSec % 60).padStart(2, '0');
+      document.getElementById('timer-clock-text').textContent = `${m}:${s}`;
+      document.getElementById('timer-cycles-count').textContent = timerObj.cycles;
+      document.getElementById('timer-sub-label').innerHTML = timerObj.mode === 'study'
+        ? '<span>⏱️</span><span>Study time</span>'
+        : '<span>☕</span><span>Break time</span>';
+      document.getElementById('btn-timer-start').textContent = timerObj.running ? 'Pause' : 'Start';
+    }
+
+    function applyTimerConfig() {
+      if (timerObj.running) return;
+      const sMin = Math.max(1, Number(document.getElementById('input-study-min').value) || 25);
+      const bMin = Math.max(1, Number(document.getElementById('input-break-min').value) || 5);
+      timerObj.totalSec = (timerObj.mode === 'study' ? sMin : bMin) * 60;
+      timerObj.remSec = timerObj.totalSec;
+      refreshTimerUI();
+    }
+
+    function toggleTimerStart() {
+      if (timerObj.running) {
+        clearInterval(timerObj.handle);
+        timerObj.handle = null;
+        timerObj.running = false;
+        refreshTimerUI();
+        return;
+      }
+      timerObj.running = true;
+      refreshTimerUI();
+      timerObj.handle = setInterval(() => {
+        if (timerObj.remSec > 0) {
+          timerObj.remSec--;
+          refreshTimerUI();
+        } else {
+          clearInterval(timerObj.handle);
+          timerObj.handle = null;
+          timerObj.running = false;
+          playCompletionChime();
+          if (timerObj.mode === 'study') {
+            timerObj.cycles++;
+            timerObj.mode = 'break';
+            const bMin = Math.max(1, Number(document.getElementById('input-break-min').value) || 5);
+            timerObj.totalSec = bMin * 60;
+            timerObj.remSec = timerObj.totalSec;
+            toast('Focus cycle complete! Break started.');
+          } else {
+            timerObj.mode = 'study';
+            const sMin = Math.max(1, Number(document.getElementById('input-study-min').value) || 25);
+            timerObj.totalSec = sMin * 60;
+            timerObj.remSec = timerObj.totalSec;
+            toast('Break finished! Ready for another focus block.');
+          }
+          refreshTimerUI();
+        }
+      }, 1000);
+    }
+
+    function resetFocusTimer() {
+      if (timerObj.handle) clearInterval(timerObj.handle);
+      timerObj.handle = null;
+      timerObj.running = false;
+      timerObj.mode = 'study';
+      applyTimerConfig();
+    }
+
+    function logTimerToSession() {
+      const sMin = Math.max(1, Number(document.getElementById('input-study-min').value) || 25);
+      const elapsed = Math.max(1, Math.round((timerObj.totalSec - timerObj.remSec) / 60));
+      const minsToUse = timerObj.mode === 'study' && elapsed >= 1 ? elapsed : sMin;
+      navigateTo('log');
+      document.getElementById('log-minutes-input').value = minsToUse;
+    }
+
+    let timerQuoteIdx = 2;
+    function cycleTimerQuote() {
+      timerQuoteIdx = (timerQuoteIdx + 1) % QUOTES.length;
+      document.getElementById('timer-quote-display').textContent = QUOTES[timerQuoteIdx].main;
+    }
+
+    // History with Undo/Redo, Search, Subject Filter, Date Range, Edit & Delete
+    function pushLogsUndo() {
+      logsUndo.push(JSON.stringify(state.logs));
+      if (logsUndo.length > 25) logsUndo.shift();
+      logsRedo = [];
+    }
+
+    function undoHistory() {
+      if (!logsUndo.length) return;
+      logsRedo.push(JSON.stringify(state.logs));
+      state.logs = JSON.parse(logsUndo.pop());
+      saveState();
+      renderAll();
+    }
+
+    function redoHistory() {
+      if (!logsRedo.length) return;
+      logsUndo.push(JSON.stringify(state.logs));
+      state.logs = JSON.parse(logsRedo.pop());
+      saveState();
+      renderAll();
+    }
+
+    function renderHistoryView() {
+      document.getElementById('btn-history-undo').disabled = logsUndo.length === 0;
+      document.getElementById('btn-history-redo').disabled = logsRedo.length === 0;
+
+      const sel = document.getElementById('hist-subject-filter');
+      const prevSel = sel.value;
+      const subs = [...new Set(state.logs.map(l => l.subject))].sort();
+      sel.innerHTML = `<option value="ALL">All subjects</option>` +
+        subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      if (subs.includes(prevSel)) sel.value = prevSel;
+
+      const q = (document.getElementById('hist-search-input')?.value || '').trim().toLowerCase();
+      const subF = sel.value;
+      const fromD = document.getElementById('hist-from-date')?.value || '';
+      const toD = document.getElementById('hist-to-date')?.value || '';
+
+      const rows = [...state.logs]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .filter(l => {
+          if (subF !== 'ALL' && l.subject !== subF) return false;
+          if (fromD && l.date < fromD) return false;
+          if (toD && l.date > toD) return false;
+          if (q && !l.subject.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+      const listEl = document.getElementById('history-rows-container');
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div class="py-8 text-center text-xs theme-text-secondary">No study records match your filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = rows.map(l => `
+        <div style="border-color: var(--border-subtle);" class="py-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-sm theme-text-primary">${esc(l.subject)}</div>
+            <div class="text-xs theme-text-secondary mt-0.5">${l.date} · ${formatMinsShort(l.minutes)}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="theme-badge-soft px-2.5 py-1 rounded-lg text-xs font-bold">
+              ★ ${l.confidence}/5
+            </span>
+            <button onclick="openEditModal('${l.id}')" class="theme-input px-3 py-1 rounded-lg text-xs font-semibold hover:opacity-80">
+              Edit
+            </button>
+            <button onclick="deleteHistoryRow('${l.id}')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#fff1f2] text-[#e11d48] border border-[#fecdd3] hover:bg-[#ffe4e6]">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openEditModal(id) {
+      const item = state.logs.find(l => l.id === id);
+      if (!item) return;
+      document.getElementById('edit-row-id').value = item.id;
+      document.getElementById('edit-row-date').value = item.date;
+      document.getElementById('edit-row-subject').value = item.subject;
+      document.getElementById('edit-row-minutes').value = item.minutes;
+      document.getElementById('edit-row-confidence').value = item.confidence;
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function handleSaveEditedSession(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-row-id').value;
+      const idx = state.logs.findIndex(l => l.id === id);
+      if (idx === -1) return;
+
+      const editDate = document.getElementById('edit-row-date').value;
+      const editSub = document.getElementById('edit-row-subject').value.trim().replace(/\s+/g, ' ');
+      const editMins = Number(document.getElementById('edit-row-minutes').value);
+      const editConf = Number(document.getElementById('edit-row-confidence').value);
+
+      if (!editDate || !isValidCalendarDate(editDate) || editDate > isoDay(0) || dayDiff(editDate, isoDay(0)) > 3650) {
+        toast('Please enter a valid non-future date.', 'error');
+        return;
+      }
+      if (!editSub || !Number.isInteger(editMins) || editMins <= 0 || editMins > 1440 || editConf < 1 || editConf > 5) {
+        toast('Please enter valid session details.', 'error');
+        return;
+      }
+
+      pushLogsUndo();
+      state.logs[idx] = {
+        ...state.logs[idx],
+        date: editDate,
+        subject: editSub,
+        minutes: editMins,
+        confidence: editConf
+      };
+      saveState();
+      updateSubjectDatalist();
+      closeEditModal();
+      renderAll();
+      toast('Session updated');
+    }
+
+    function deleteHistoryRow(id) {
+      pushLogsUndo();
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveState();
+      renderAll();
+      toast('Session deleted');
+    }
+
+    // Planner, Calendar, Tasks & Assessments
+    function shiftPlannerMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      renderPlannerView();
+    }
+
+    function pushTasksUndo() {
+      tasksUndo.push(JSON.stringify(state.tasks));
+      if (tasksUndo.length > 25) tasksUndo.shift();
+      tasksRedo = [];
+    }
+
+    function undoTasks() {
+      if (!tasksUndo.length) return;
+      tasksRedo.push(JSON.stringify(state.tasks));
+      state.tasks = JSON.parse(tasksUndo.pop());
+      saveState();
+      renderAll();
+    }
+
+    function redoTasks() {
+      if (!tasksRedo.length) return;
+      tasksUndo.push(JSON.stringify(state.tasks));
+      state.tasks = JSON.parse(tasksRedo.pop());
+      saveState();
+      renderAll();
+    }
+
+    function handlePlannerTaskAdd(e) {
+      e.preventDefault();
+      const inp = document.getElementById('planner-task-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      pushTasksUndo();
+      state.tasks.unshift({ id: 't_' + Date.now(), text: txt, done: false });
+      inp.value = '';
+      saveState();
+      renderAll();
+    }
+
+    function togglePlannerTask(id) {
+      pushTasksUndo();
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveState();
+      renderAll();
+    }
+
+    function handleAddDayPlan(e) {
+      e.preventDefault();
+      const inp = document.getElementById('planner-event-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.plans.push({ id: 'p_' + Date.now(), date: state.selectedDate, title: txt });
+      inp.value = '';
+      saveState();
+      renderAll();
+      toast('Added to schedule');
+    }
+
+    function handleAddAssessment(e) {
+      e.preventDefault();
+      const nameInp = document.getElementById('assess-name-input');
+      const dateInp = document.getElementById('assess-date-input');
+      const name = nameInp.value.trim();
+      const date = dateInp.value;
+      if (!name || !date) return;
+      state.tests.push({ id: 'ts_' + Date.now(), name, date });
+      nameInp.value = '';
+      dateInp.value = '';
+      saveState();
+      renderAll();
+      toast('Assessment added');
+    }
+
+    function renderPlannerView() {
+      document.getElementById('btn-tasks-undo').disabled = tasksUndo.length === 0;
+      document.getElementById('btn-tasks-redo').disabled = tasksRedo.length === 0;
+
+      const y = state.calYear, m = state.calMonth;
+      document.getElementById('planner-month-label').textContent =
+        new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const firstDow = new Date(y, m, 1).getDay();
+      const daysCount = new Date(y, m + 1, 0).getDate();
+      const studiedSet = new Set(state.logs.map(l => l.date));
+      const testSet = new Set(state.tests.map(t => t.date));
+      const planSet = new Set(state.plans.map(p => p.date));
+
+      let html = '';
+      for (let i = 0; i < firstDow; i++) html += `<div class="h-8"></div>`;
+      for (let d = 1; d <= daysCount; d++) {
+        const dStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const sel = dStr === state.selectedDate;
+        html += `
+          <button type="button" onclick="state.selectedDate='${dStr}'; renderPlannerView();" style="${sel ? 'background-color: var(--accent-primary); color: var(--btn-on-accent);' : 'color: var(--text-primary);'}" class="h-8 rounded-lg flex flex-col items-center justify-center font-semibold transition-colors ${sel ? '' : 'hover:opacity-80'}">
+            <span>${d}</span>
+            <span class="flex gap-0.5 -mt-0.5">
+              ${studiedSet.has(dStr) ? `<i style="background-color: ${sel ? 'var(--btn-on-accent)' : 'var(--accent-primary)'};" class="w-1 h-1 rounded-full"></i>` : ''}
+              ${testSet.has(dStr) ? `<i class="w-1 h-1 rounded-full bg-rose-500"></i>` : ''}
+              ${planSet.has(dStr) ? `<i class="w-1 h-1 rounded-full bg-sky-500"></i>` : ''}
+            </span>
+          </button>
+        `;
+      }
+      document.getElementById('planner-calendar-cells').innerHTML = html;
+
+      // Selected day title & logs/plans
+      const selDateObj = parseIso(state.selectedDate);
+      document.getElementById('planner-selected-date-title').textContent =
+        selDateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+
+      const dayLogs = state.logs.filter(l => l.date === state.selectedDate);
+      const dayPlans = state.plans.filter(p => p.date === state.selectedDate);
+      const dayBox = document.getElementById('planner-day-items');
+      let dayHtml = dayLogs.map(l => `
+        <div>
+          <div class="text-xs font-extrabold theme-text-primary">${esc(l.subject)}</div>
+          <div class="text-[11px] theme-text-secondary">${formatMinsShort(l.minutes)} · ★ ${l.confidence}/5</div>
+        </div>
+      `).join('');
+      dayHtml += dayPlans.map(p => `
+        <div class="px-3 py-2 rounded-xl bg-sky-500/10 text-xs font-semibold text-sky-900 dark:text-sky-200">
+          📌 ${esc(p.title)}
+        </div>
+      `).join('');
+      dayBox.innerHTML = dayHtml || `<div class="text-xs theme-text-secondary">No study logs or events on this date.</div>`;
+
+      // Tasks list
+      const tList = document.getElementById('planner-task-list');
+      if (state.tasks.length === 0) {
+        tList.innerHTML = `<div class="text-xs theme-text-secondary py-4">Nothing planned. Add your first task!</div>`;
+      } else {
+        tList.innerHTML = state.tasks.map(t => `
+          <label class="theme-subcard flex items-center gap-2.5 p-2 rounded-xl text-xs cursor-pointer">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="togglePlannerTask('${t.id}')" class="theme-checkbox rounded" />
+            <span class="${t.done ? 'line-through opacity-50' : 'font-semibold'}">${esc(t.text)}</span>
+          </label>
+        `).join('');
+      }
+
+      // Assessments
+      const aList = document.getElementById('planner-assessments-list');
+      if (state.tests.length === 0) {
+        aList.innerHTML = `<div class="text-xs theme-text-secondary">No tests yet. Add one below.</div>`;
+      } else {
+        aList.innerHTML = [...state.tests].sort((a, b) => a.date.localeCompare(b.date)).map(t => `
+          <div class="theme-subcard flex items-center justify-between px-3 py-2 rounded-xl text-xs">
+            <span class="font-bold">${esc(t.name)}</span>
+            <span class="theme-text-secondary font-mono">${t.date}</span>
+          </div>
+        `).join('');
+      }
+
+      // Upcoming Schedule
+      const sList = document.getElementById('planner-schedule-list');
+      const sortedPlans = [...state.plans].sort((a, b) => a.date.localeCompare(b.date));
+      if (sortedPlans.length === 0) {
+        sList.innerHTML = `<div class="text-xs theme-text-secondary">Nothing planned yet. Open the calendar to add plans.</div>`;
+      } else {
+        sList.innerHTML = sortedPlans.map(p => `
+          <div class="theme-subcard flex items-center justify-between px-3 py-2 rounded-xl text-xs">
+            <span class="font-bold">${esc(p.title)}</span>
+            <span class="theme-text-secondary font-mono">${p.date}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Study Notes
+    function handleSaveStudyNote(e) {
+      e.preventDefault();
+      const ta = document.getElementById('study-note-textarea');
+      const body = ta.value.trim();
+      if (!body) return;
+      state.notes.unshift({ id: 'n_' + Date.now(), body, date: isoDay(0), pinned: false });
+      ta.value = '';
+      saveState();
+      renderAll();
+      toast('Note saved');
+    }
+
+    function togglePinNote(id) {
+      const note = state.notes.find(n => n.id === id);
+      if (!note) return;
+      note.pinned = !note.pinned;
+      saveState();
+      renderNotesView();
+      toast(note.pinned ? 'Note pinned' : 'Note unpinned');
+    }
+
+    function renderNotesView() {
+      const feed = document.getElementById('study-notes-feed');
+      const q = (document.getElementById('notes-search-input')?.value || '').trim().toLowerCase();
+      const pinF = document.getElementById('notes-pin-filter')?.value || 'ALL';
+      const dateF = document.getElementById('notes-date-filter')?.value || '';
+
+      const filtered = [...state.notes]
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0))
+        .filter(n => {
+          if (pinF === 'PINNED' && !n.pinned) return false;
+          if (pinF === 'UNPINNED' && n.pinned) return false;
+          if (dateF && n.date !== dateF) return false;
+          if (q && !n.body.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `<div class="py-8 text-center text-xs theme-text-secondary">${state.notes.length ? 'No notes match your filter.' : 'No notes yet.'}</div>`;
+        return;
+      }
+      feed.innerHTML = filtered.map(n => `
+        <div style="${n.pinned ? 'border-left: 4px solid var(--border-strong);' : ''}" class="theme-subcard p-4 rounded-xl flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm theme-text-primary whitespace-pre-line">${esc(n.body)}</p>
+            <span class="text-[11px] theme-text-secondary">${n.pinned ? '📌 Pinned · ' : ''}${n.date}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="togglePinNote('${n.id}')" title="${n.pinned ? 'Unpin note' : 'Pin note'}" class="px-2 py-1 rounded-lg text-xs font-bold ${n.pinned ? 'theme-btn-primary' : 'theme-input'}">📌</button>
+            <button onclick="deleteNoteItem('${n.id}')" title="Delete note" class="px-2 py-1 rounded-lg text-xs text-rose-500 font-bold hover:bg-rose-500/10">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteNoteItem(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    // Settings & Preferences
+    function syncSettingsInputs() {
+      document.getElementById('pref-name').value = state.prefs.name;
+      document.getElementById('pref-class').value = state.prefs.studentClass;
+      document.getElementById('pref-goal-hours').value = state.prefs.weeklyGoalHours;
+      const palEl = document.getElementById('pref-palette-select');
+      if (palEl) palEl.value = state.prefs.palette || 'leaf';
+      document.getElementById('pref-theme-select').value = state.prefs.theme;
+      document.getElementById('pref-font-slider').value = state.prefs.fontSize;
+      document.getElementById('pref-font-val').textContent = state.prefs.fontSize;
+      document.getElementById('pref-streak-reminder').checked = state.prefs.streakReminder;
+      const keyEl = document.getElementById('pref-gemini-key');
+      if (keyEl) keyEl.value = state.prefs.geminiApiKey || '';
+    }
+
+    function liveUpdatePrefs() {
+      state.prefs.name = document.getElementById('pref-name').value.trim();
+      state.prefs.studentClass = document.getElementById('pref-class').value.trim();
+      state.prefs.weeklyGoalHours = Math.max(0.5, Number(document.getElementById('pref-goal-hours').value) || 10);
+      const palEl = document.getElementById('pref-palette-select');
+      if (palEl) state.prefs.palette = palEl.value;
+      state.prefs.theme = document.getElementById('pref-theme-select').value;
+      state.prefs.fontSize = Number(document.getElementById('pref-font-slider').value) || 16;
+      state.prefs.streakReminder = document.getElementById('pref-streak-reminder').checked;
+      const keyEl = document.getElementById('pref-gemini-key');
+      if (keyEl) state.prefs.geminiApiKey = keyEl.value.trim();
+      saveState();
+      renderAll();
+    }
+
+    function toggleTheme() {
+      state.prefs.theme = state.prefs.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      renderAll();
+    }
+
+    function restoreSampleDataAction() {
+      pushLogsUndo();
+      const s = sampleDataset();
+      state.logs = s.logs;
+      state.tasks = s.tasks;
+      state.tests = s.tests;
+      state.plans = s.plans;
+      state.notes = s.notes;
+      saveState();
+      renderAll();
+      toast('Sample data added');
+      navigateTo('dashboard');
+    }
+
+    function eraseAllDataAction() {
+      pushLogsUndo();
+      state.logs = [];
+      state.tasks = [];
+      state.tests = [];
+      state.plans = [];
+      state.notes = [];
+      saveState();
+      renderAll();
+      toast('All data erased', 'info');
+    }
+
+    // Floating Study Assistant Chatbot
+    function toggleAssistantDrawer() {
+      document.getElementById('assistant-drawer').classList.toggle('hidden');
+    }
+
+    async function handleAssistantSend(e) {
+      e.preventDefault();
+      const inp = document.getElementById('assistant-input');
+      const q = inp.value.trim();
+      if (!q) return;
+
+      const box = document.getElementById('assistant-messages');
+      box.innerHTML += `<div class="theme-btn-primary ml-auto max-w-[82%] px-3 py-2 rounded-xl font-medium">${esc(q)}</div>`;
+      inp.value = '';
+      const typingId = 'typing_' + Date.now();
+      box.innerHTML += `<div id="${typingId}" style="background-color: var(--bg-card); border-color: var(--border-subtle);" class="p-3 rounded-xl border theme-text-secondary italic">Thinking...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      const reply = await replyWithGeminiOrLocal(q);
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) typingEl.remove();
+      box.innerHTML += `<div style="background-color: var(--bg-card); border-color: var(--border-subtle);" class="p-3 rounded-xl border theme-text-primary leading-relaxed">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function formatBasicMarkdown(text) {
+      return esc(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/`(.+?)`/g, '<code class="px-1 py-0.5 rounded bg-emerald-500/10 font-mono text-[11px]">$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    async function replyWithGeminiOrLocal(q) {
+      const m = computeMetrics();
+      const studentContext = {
+        name: state.prefs.name,
+        class: state.prefs.studentClass,
+        weeklyGoalHours: m.goalHours,
+        studiedThisWeek: formatMinsShort(m.weekMins),
+        hoursThisWeek: +m.weekHours.toFixed(2),
+        goalPercent: m.goalPct,
+        hoursRemaining: m.hoursToGo,
+        streakDays: m.streak,
+        weakestSubject: m.weakest ? `${m.weakest.subject} (${m.weakest.avgConf}/5)` : 'None yet',
+        subjects: m.subjects.map(s => ({
+          subject: s.subject,
+          totalMinutes: s.totalMins,
+          weekMinutes: s.weekMins,
+          avgConfidence: s.avgConf,
+          daysSinceLastStudied: s.daysAgo
+        })),
+        pendingTasks: state.tasks.filter(t => !t.done).map(t => t.text),
+        upcomingTests: state.tests.map(t => ({ name: t.name, date: t.date }))
+      };
+
+      const sys = `You are Study Assistant, an encouraging AI study coach and academic tutor inside StudySprint. Answer any academic doubt (Maths, Physics, Chemistry, Biology, English, History, Computer Science, General Knowledge) clearly and concisely. For questions about the student's progress, schedule, tasks, or weak subjects, use this live student data: ${JSON.stringify(studentContext)}`;
+
+      chatHistory.push({ role: 'user', parts: [{ text: q }] });
+      if (chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
+
+      const apiKey = state.prefs.geminiApiKey || "";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: chatHistory,
+              systemInstruction: { parts: [{ text: sys }] }
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) {
+            chatHistory.push({ role: 'model', parts: [{ text: txt }] });
+            return formatBasicMarkdown(txt);
+          }
+        } catch (err) {
+          if (attempt < 2) await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+      }
+
+      // Smart Offline Academic & Dashboard Solver Fallback
+      const ql = q.toLowerCase();
+
+      // 1. Safe Math Expression Evaluator (e.g., "24 * 15", "sqrt(144)", "(12+8)/4")
+      const mathClean = q.replace(/what is|calculate|solve|=/gi, '').trim();
+      if (/^[0-9+\-*/().^%\s]+$/.test(mathClean) && /[0-9]/.test(mathClean) && /[+\-*/^%]/.test(mathClean)) {
+        try {
+          const val = Function('"use strict"; return (' + mathClean.replace(/\^/g, '**') + ')')();
+          if (isFinite(val)) return `<strong>${esc(mathClean)}</strong> = <strong>${+val.toFixed(6)}</strong>`;
+        } catch (e) {}
+      }
+
+      // 2. Personal Dashboard Queries
+      if (/progress|how am i|summary|week|hours/.test(ql)) {
+        return `This week you have studied <strong>${formatMinsShort(m.weekMins)}</strong> (${m.weekHours.toFixed(1)}h of ${m.goalHours}h · <strong>${m.goalPct}%</strong>). Streak: <strong>${m.streak} days</strong>.`;
+      }
+      if (/goal|target|short|remain|left/.test(ql)) {
+        return m.hoursToGo > 0
+          ? `You are <strong>${m.hoursToGo} hours</strong> short of your ${m.goalHours}h weekly goal.`
+          : `You have completed your ${m.goalHours}h weekly goal!`;
+      }
+      if (/weak|lowest|worst|struggl|priority/.test(ql)) {
+        return m.weakest
+          ? `Your priority (weakest) subject is <strong>${esc(m.weakest.subject)}</strong> with an average confidence of <strong>${m.weakest.avgConf}/5</strong>.`
+          : `Log a study session first so I can identify your weakest subject.`;
+      }
+      if (/neglect|haven|revise|inactive|plan|suggest|what should/.test(ql)) {
+        const neglected = m.subjects.filter(s => s.daysAgo >= 3);
+        if (neglected.length) {
+          return `You haven't studied <strong>${esc(neglected[0].subject)}</strong> for ${neglected[0].daysAgo} days. Start with a 25-minute revision block!`;
+        }
+        return m.weakest
+          ? `Focus on <strong>${esc(m.weakest.subject)}</strong> (${m.weakest.avgConf}/5 confidence) using a 25-minute Focus Timer block.`
+          : `All subjects are up to date! Keep building your ${m.streak}-day streak.`;
+      }
+      if (/task|todo/.test(ql)) {
+        const open = state.tasks.filter(t => !t.done);
+        return open.length
+          ? `You have ${open.length} pending task(s): <strong>${open.map(t => esc(t.text)).join(', ')}</strong>.`
+          : `You have no pending tasks right now.`;
+      }
+      if (/test|exam|assessment/.test(ql)) {
+        const up = state.tests.filter(t => t.date >= isoDay(0)).sort((a, b) => a.date.localeCompare(b.date));
+        return up.length
+          ? `Upcoming assessments: ${up.map(t => `<strong>${esc(t.name)}</strong> (${t.date})`).join(', ')}.`
+          : `No upcoming assessments scheduled in Planner & Tasks.`;
+      }
+
+      // 3. Built-in School Subject Knowledge Base
+      const kb = [
+        [/pythagoras|hypotenuse/, '<strong>Pythagoras Theorem:</strong> In a right-angled triangle, <code>a² + b² = c²</code>, where <em>c</em> is the hypotenuse.'],
+        [/quadratic/, '<strong>Quadratic Formula:</strong> For <code>ax² + bx + c = 0</code>, <code>x = (−b ± √(b² − 4ac)) / 2a</code>.'],
+        [/trigonometry|sin|cos|tan/, '<strong>Trigonometry (SOH-CAH-TOA):</strong> <code>sin θ = Opp/Hyp</code>, <code>cos θ = Adj/Hyp</code>, <code>tan θ = Opp/Adj</code>.'],
+        [/photosynthesis/, '<strong>Photosynthesis:</strong> Plants convert CO₂ and water into glucose and oxygen using sunlight: <code>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</code>.'],
+        [/newton/, '<strong>Newton’s Laws:</strong> 1) Inertia (objects stay at rest/uniform motion unless acted on by a net force). 2) <code>F = ma</code>. 3) Every action has an equal and opposite reaction.'],
+        [/ohm/, '<strong>Ohm’s Law:</strong> <code>V = I × R</code> (Voltage = Current × Resistance).'],
+        [/mitosis|meiosis/, '<strong>Mitosis</strong> produces 2 identical diploid cells for growth/repair; <strong>Meiosis</strong> produces 4 genetically unique haploid gametes.'],
+        [/atom|electron|proton|neutron/, 'An <strong>atom</strong> has a nucleus of positively charged <em>protons</em> and neutral <em>neutrons</em>, surrounded by negatively charged <em>electrons</em>.'],
+        [/periodic table|valency/, 'Elements in the same <strong>group</strong> (column) share valence electrons and chemical properties; <strong>periods</strong> (rows) show electron shells.'],
+        [/french revolution|1789/, 'The <strong>French Revolution (1789)</strong> overthrew absolute monarchy in France, driven by inequality among the Three Estates and Enlightenment ideals.'],
+        [/noun|verb|adjective|adverb/, '<strong>Parts of Speech:</strong> Noun (person/place/thing), Verb (action/state), Adjective (modifies a noun), Adverb (modifies a verb/adjective).'],
+        [/speed|velocity|acceleration/, '<strong>Kinematics:</strong> <code>Speed = Distance / Time</code>, <code>Velocity = Displacement / Time</code>, <code>Acceleration = (v − u) / t</code>.'],
+        [/area of (a )?circle|circumference/, '<strong>Circle:</strong> <code>Area = πr²</code> and <code>Circumference = 2πr</code>.']
+      ];
+
+      for (const [pattern, answer] of kb) {
+        if (pattern.test(ql)) return answer;
+      }
+
+      return `I can help with your study progress (e.g. <em>"how is my progress?"</em>, <em>"weakest subject?"</em>, <em>"what should I revise?"</em>), solve math expressions, or answer school concept doubts (e.g. <em>"Pythagoras"</em>, <em>"Photosynthesis"</em>, <em>"Newton's laws"</em>). For full AI answers on any topic, you can also add a free Gemini API key in <strong>Settings &amp; Preferences</strong>.`;
+    }
+
+    // Ambient Leaves & Petals
+    const PALETTE_PETALS = {
+      leaf: { cols: ['#5fd38d', '#27b562', '#8ee5b0'], radius: '0 100% 0 100%', ratio: 1.45 },
+      lavender: { cols: ['#c4b5fd', '#a78bfa', '#ddd6fe'], radius: '50% 0 50% 50%', ratio: 1.35 },
+      cherry: { cols: ['#f9a8d4', '#fbcfe8', '#f472b6'], radius: '60% 10% 60% 40%', ratio: 1.25 },
+      sunflower: { cols: ['#fde68a', '#fcd34d', '#fef08a'], radius: '0 100% 0 100%', ratio: 1.5 },
+      bluebell: { cols: ['#93c5fd', '#60a5fa', '#bfdbfe'], radius: '50% 50% 15% 50%', ratio: 1.35 }
+    };
+
+    function spawnLeaves() {
+      const wrap = document.getElementById('leaves-container');
+      wrap.innerHTML = '';
+      const cfg = PALETTE_PETALS[state.prefs.palette || 'leaf'] || PALETTE_PETALS.leaf;
+      for (let i = 0; i < 16; i++) {
+        const leaf = document.createElement('i');
+        leaf.className = 'ambient-leaf';
+        const w = 9 + Math.random() * 11;
+        leaf.style.cssText = `
+          width:${w}px; height:${w * cfg.ratio}px;
+          border-radius:${cfg.radius};
+          top:${Math.random() * 100}vh;
+          animation-duration:${17 + Math.random() * 16}s;
+          animation-delay:${-(Math.random() * 30)}s;
+          --dy:${(Math.random() * 44 - 22)}vh;
+          background:${cfg.cols[i % cfg.cols.length]};
+        `;
+        wrap.appendChild(leaf);
+      }
+    }
+
+    function toast(msg, kind = 'success') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = kind === 'error'
+        ? 'bg-rose-600 text-white'
+        : 'theme-btn-primary';
+      el.className = `${cls} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2400);
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      const todayStr = isoDay(0);
+      const logDateEl = document.getElementById('log-date-input');
+      logDateEl.value = todayStr;
+      logDateEl.max = todayStr;
+      logDateEl.min = '2000-01-01';
+      const editDateEl = document.getElementById('edit-row-date');
+      editDateEl.max = todayStr;
+      editDateEl.min = '2000-01-01';
+      updateSubjectDatalist();
+      spawnLeaves();
+      refreshTimerUI();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
