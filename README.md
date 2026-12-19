@@ -19,7 +19,16 @@
 <img src="./screenshots/IMG_20261219_225803_918.jpg" alt="StudySprint Home Hub and Smart Alerts" width="90%" />
 
 </div>
+---
 
+## 📱 Mobile Experience
+
+StudySprint adapts cleanly to mobile screens for quick session logging and revision checks on the go.
+
+| Home & Smart Alerts | Log a Session |
+| :---: | :---: |
+| <img src="./screenshots/IMG_20261219_235249_844.jpg" alt="Mobile Home and Smart Alerts" width="260" /> | <img src="./screenshots/IMG_20261219_235251_926.jpg" alt="Mobile Log a Session" width="260" /
+                                                                                                             > |
 ---
 
 ## 🔗 Project Links
