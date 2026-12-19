@@ -1,105 +1,140 @@
-# 📚 StudySprint — Smart Study Planner
+<div align="center">
 
-> **IAIB 2026 Screening Project**  
-> A lightweight, browser-based smart study planner that turns daily study logs into clear visual feedback, actionable revision alerts, and focused study habits — with zero sign-up required.
+# 📚 StudySprint
 
-![Platform](https://img.shields.io/badge/Platform-Web%20(Desktop%20%26%20Mobile)-22a85a?style=flat-square)
-![Storage](https://img.shields.io/badge/Storage-Browser%20localStorage-3b82f6?style=flat-square)
-![Auth](https://img.shields.io/badge/Login-None%20Required-10b981?style=flat-square)
+### Smart Study Planner & Revision Tracker
+
+*Turn daily study logs into clear visual feedback, actionable revision alerts, and focused study habits — with zero sign-up required.*
+
+[![Live App](https://img.shields.io/badge/Live_App-Launch_StudySprint-22a85a?style=for-the-badge&logo=githubpages&logoColor=white)](https://yoshitha-projects.github.io/IAIB-Study-Tracker/)
+[![Repository](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yoshitha-projects/IAIB-Study-Tracker)
+[![IAIB 2026](https://img.shields.io/badge/IAIB_2026-Screening_Project-3b82f6?style=for-the-badge)](#iaib-2026-requirements)
+
+![Desktop & Mobile](https://img.shields.io/badge/Responsive-Desktop_%26_Mobile-22a85a?style=flat-square)
+![Local Storage](https://img.shields.io/badge/Storage-Browser_localStorage-3b82f6?style=flat-square)
+![No Login](https://img.shields.io/badge/Auth-None_Required-10b981?style=flat-square)
+
+<br />
+
+<img src="./screenshots/IMG_20261219_225803_918.jpg" alt="StudySprint Home Hub and Smart Alerts" width="90%" />
+
+</div>
 
 ---
 
 ## 🔗 Project Links
 
-- **Live App:** [https://yoshitha-projects.github.io/IAIB-Study-Tracker/](https://yoshitha-projects.github.io/IAIB-Study-Tracker/)
+- **Live Web App:** [https://yoshitha-projects.github.io/IAIB-Study-Tracker/](https://yoshitha-projects.github.io/IAIB-Study-Tracker/)
 - **GitHub Repository:** [https://github.com/yoshitha-projects/IAIB-Study-Tracker](https://github.com/yoshitha-projects/IAIB-Study-Tracker)
 - **Explanation Video (2–3 min):** `[Add your Unlisted YouTube or Google Drive link here]`
 
 ---
 
-## 🎯 Problem Statement
+## 🎯 About the Project
 
-Students often struggle to see where their study time actually goes, which subjects are being neglected, and which topics need more revision before exams. **StudySprint** solves this by transforming simple daily study logs into an interactive dashboard, smart revision alerts, and a complete personal study workspace.
-
----
-
-## ✨ Core Features (IAIB 2026 Requirements)
-
-StudySprint implements all six mandatory features, tested for both **laptop and mobile** screens:
-
-| Requirement | Feature | How It Works in StudySprint |
-| :--- | :--- | :--- |
-| **F1** | **Add an Entry** | Log study sessions with **Date**, **Subject** (autocomplete + custom subjects), **Minutes studied**, and **Confidence (1–5)**. Strict validation rejects blank fields, future/impossible dates, non-positive or `> 1440` minute values, and invalid ratings. |
-| **F2** | **Saved History** | Displays all logged sessions newest first. All data is persisted automatically in browser `localStorage` — no account or backend server needed. |
-| **F3** | **Edit & Delete** | Edit any session via a quick modal or delete it in one click, with **Undo / Redo** support. Dashboard totals, charts, streaks, and alerts update immediately. |
-| **F4** | **Filter & Search** | Search records by subject name, filter by subject dropdown, or narrow down by a custom **From / To** date range. |
-| **F5** | **Goal & Dashboard** | Set a custom weekly study-hours target (default `10h/week`). View **Total study hours (last 7 days)**, **Study Time by Subject** bar chart, **Priority (weakest) subject** by lowest average confidence, and a **Weekly Goal Progress** bar with streak tracking. |
-| **F6** | **Smart Alerts** | Dynamic alerts that recalculate automatically as sessions change — including date-based inactivity reminders (e.g., *"You haven't studied Science for 3 days. Time to revise it!"*), weekly target shortfall alerts, and low-confidence revision prompts. |
+Students often struggle to track where their study hours actually go, which subjects are being neglected, and which topics need revision before exams. **StudySprint** solves this by turning simple daily study logs into an interactive dashboard, dynamic revision alerts, deep analytics, and a calm botanical workspace — all running locally in the browser with no account needed.
 
 ---
 
-## 🚀 Bonus Features
+## 🖼️ App Tour
 
-- **📊 Performance Analysis:** Deep-dive analytics featuring a 7-day daily bar chart, 4-week comparison, Subject Ranking, Confidence Overview, tailored Recommendations, Subject Distribution donut chart, 14-day trend line, and Weekday Performance breakdown.
-- **⏱️ Focus Timer:** Customizable study and break intervals (Pomodoro-style) with cycle tracking, a gentle Web Audio completion chime, motivational quotes, and one-click **+ Log session** pre-fill.
-- **🗓️ Planner & Tasks:** Interactive monthly Study Calendar (highlighting Studied days, Tests, and Plans), a Task Manager with Undo/Redo, Upcoming Assessments tracker, and Upcoming Schedule view.
-- **📝 Study Notes:** Capture key concepts, formulas, and reminders with **Pin/Unpin**, keyword search, and date filtering.
-- **✨ Study Assistant (AI Study Coach):** Floating assistant that reads your live dashboard stats to answer progress, goal, and revision questions. Includes a built-in math expression evaluator and offline school-subject knowledge base, plus optional client-side Gemini API support (users can enter their own key locally in Settings — no API keys are stored in this repository).
-- **🌿 Botanical Themes & Accessibility:** Choose from 5 palettes (**Leaf**, **Lavender**, **Cherry Blossom**, **Sunflower**, **Bluebell**) with matching ambient petals, Light/Dark mode, and an adjustable font-size slider (`13px–20px`).
-- **💾 Sample Data & Reset:** One-click **Load sample data** (fictional data for quick testing) and **Erase everything** controls in Settings.
+### 🏠 Workspace Hub & Performance Dashboard
+Jump into any tool from the card-based home hub, then track your **7-day study hours**, **Study Time by Subject**, **Priority (weakest) subject**, **Weekly Goal Progress**, and active streak on the dashboard.
 
----
-
-## 📸 Screenshots
-
-> *Replace the placeholders below with screenshots of your app on desktop and mobile.*
-
-| Home Hub & Smart Alerts | Performance Dashboard |
+| Workspace Navigation Hub | Performance Dashboard |
 | :---: | :---: |
-| ![Home Hub](screenshots/home.png) | ![Dashboard](screenshots/dashboard.png) |
+| <img src="./screenshots/IMG_20261219_225803_372.jpg" alt="Workspace Navigation Hub" width="100%" /> | <img src="./screenshots/IMG_20261219_225810_137.jpg" alt="Performance Dashboard" width="100%" /> |
 
-| Performance Analysis | Focus Timer & Planner |
+---
+
+### 📝 Log a Session & Session History
+Record sessions with **Date**, **Subject** (autocomplete or custom), **Minutes studied**, and **Confidence (1–5)** with strict input validation. Manage saved history newest-first with **search**, **subject & date-range filters**, **Edit / Delete**, and **Undo / Redo**.
+
+| Log a Study Session | Session History & Filters |
 | :---: | :---: |
-| ![Analysis](screenshots/analysis.png) | ![Planner](screenshots/planner.png) |
+| <img src="./screenshots/IMG_20261219_225810_291.jpg" alt="Log a Study Session" width="100%" /> | <img src="./screenshots/IMG_20261219_225810_732.jpg" alt="Session History" width="100%" /> |
 
 ---
 
-## 🛠️ Tech Stack, Libraries & Tools Used
+### 📊 Performance Analysis
+Dig deeper with a 7-day daily bar chart, 4-week comparison, **Subject Ranking**, **Confidence Overview**, tailored **Recommendations**, a **Subject Distribution** donut chart, **14-Day Trend**, and **Weekday Performance**.
 
-### Libraries & Web Technologies
-- **HTML5, CSS3 & Vanilla JavaScript (ES6+)** — Single-file architecture (`StudySprint.html`) with zero build step.
-- **[Tailwind CSS](https://tailwindcss.com/)** (via CDN) — Responsive layout, mobile-first grid, and dark mode utilities.
-- **[Google Fonts](https://fonts.google.com/)** — `Plus Jakarta Sans` (UI typography) and `JetBrains Mono` (timers & metrics).
-- **Web Audio API** — Synthesized chime when a Focus Timer cycle completes.
-- **Browser `localStorage` API** — Client-side persistence for sessions, preferences, tasks, assessments, plans, and notes.
-- **Gemini API (Optional, Client-Side)** — Optional live AI tutoring if a user supplies their own API key in Settings.
-
-### AI Tools & Builders Used
-- **Google Gemini** — Used for brainstorming, UI/UX refinement, code assistance, and documentation drafting.
+| Time Allocation, Rankings & Recommendations | Subject Distribution, 14-Day Trend & Weekdays |
+| :---: | :---: |
+| <img src="./screenshots/IMG_20261219_225810_634.jpg" alt="Performance Analysis Overview" width="100%" /> | <img src="./screenshots/IMG_20261219_225810_535.jpg" alt="Performance Analysis Trends" width="100%" /> |
 
 ---
 
-## 💻 Running Locally
+### ⏱️ Focus Timer
+Stay on track with customizable Pomodoro-style **Study** and **Break** intervals, cycle tracking, a gentle Web Audio chime, daily motivational quotes, and a one-click **+ Log session** button.
 
-Because StudySprint is a self-contained single-file web app, no installation or server setup is required:
-
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/yoshitha-projects/IAIB-Study-Tracker.git
-   ```
-2. Open `StudySprint.html` directly in any modern browser (Chrome, Edge, Safari, Firefox).
-3. *(Optional)* Open **Settings & Preferences** and click **Load sample data** to explore the dashboard and charts right away.
+<div align="center">
+  <img src="./screenshots/IMG_20261219_225810_343.jpg" alt="Focus Timer" width="85%" />
+</div>
 
 ---
 
-## 🔒 Privacy & Data
+### 🗓️ Planner, Calendar & Assessments
+View studied days, tests, and plans on an interactive monthly **Study Calendar**, manage to-dos with **Undo / Redo**, and track **Upcoming Assessments** and your **Upcoming Schedule**.
 
-- All study logs, tasks, notes, and preferences are stored **only in your browser's `localStorage`**.
-- No personal data is sent to any external server unless you explicitly provide your own Gemini API key in Settings.
-- Sample data provided in the app is completely fictional.
+| Study Calendar & Task Manager | Upcoming Assessments & Schedule |
+| :---: | :---: |
+| <img src="./screenshots/IMG_20261219_225810_170.jpg" alt="Study Calendar and Task Manager" width="100%" /> | <img src="./screenshots/IMG_20261219_225810_465.jpg" alt="Upcoming Assessments and Schedule" width="100%" /> |
 
 ---
 
-## 📄 License
+### 🗒️ Study Notes & AI Study Assistant
+Capture concepts, formulas, and reminders with **Pin / Unpin**, keyword search, and date filtering. Open the floating **Study Assistant** anytime to ask about your weakest subject, weekly progress, or study doubts (works offline with live dashboard stats, plus optional client-side Gemini API support in Settings).
 
-This project was created for the **IAIB 2026 Screening Round**. Feel free to use and adapt it for educational purposes.
+| Study Notes | Floating Study Assistant |
+| :---: | :---: |
+| <img src="./screenshots/IMG_20261219_225810_383.jpg" alt="Study Notes" width="100%" /> | <img src="./screenshots/IMG_20261219_225809_979.jpg" alt="Study Assistant" width="300" /> |
+
+---
+
+## ✅ IAIB 2026 Requirements
+
+| ID | Feature | Implementation in StudySprint |
+| :-: | :--- | :--- |
+| **F1** | **Add an Entry** | Date, Subject (autocomplete + custom), Minutes studied, and Confidence (1–5) with strict validation. |
+| **F2** | **Saved History** | Newest-first session list persisted automatically in browser `localStorage`. |
+| **F3** | **Edit & Delete** | Quick modal editing, one-click delete, Undo/Redo, and instant dashboard recalculation. |
+| **F4** | **Filter & Search** | Live subject search, subject dropdown filter, and custom From/To date range. |
+| **F5** | **Goal & Dashboard** | Custom weekly target (`10h/week` default), 7-day hours, subject chart, weakest subject, and goal progress bar. |
+| **F6** | **Smart Alerts** | Dynamic inactivity reminders, weekly target shortfall alerts, and low-confidence revision prompts. |
+
+---
+
+## 🌿 Additional Highlights
+
+- **5 Botanical Themes & Accessibility:** Leaf, Lavender, Cherry Blossom, Sunflower, and Bluebell palettes with ambient petals, Light/Dark mode, and an adjustable font-size slider (`13px–20px`).
+- **Instant Preview:** One-click **Load sample data** (fictional data) and **Erase everything** controls in **Settings & Preferences**.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Core:** HTML5, CSS3, Vanilla JavaScript (ES6+) — single-file architecture (`StudySprint.html`)
+- **Styling & Fonts:** [Tailwind CSS](https://tailwindcss.com/) (CDN), [Google Fonts](https://fonts.google.com/) (`Plus Jakarta Sans` & `JetBrains Mono`)
+- **Browser APIs:** `localStorage` for client-side persistence, Web Audio API for Focus Timer chimes
+- **Optional AI:** Client-side Gemini API integration (user-supplied key in Settings; no API keys stored in this repo)
+- **AI Assistance:** Google Gemini (brainstorming, UI/UX refinement, code assistance, and documentation)
+
+---
+
+## 💻 Run Locally
+
+No installation or build step is required:
+
+```bash
+git clone https://github.com/yoshitha-projects/IAIB-Study-Tracker.git
+```
+
+Open `StudySprint.html` in any modern browser. To explore populated charts immediately, open **Settings & Preferences** and click **Load sample data**.
+
+---
+
+## 🔒 Privacy & License
+
+- All study logs, tasks, notes, and preferences stay **strictly in your browser's `localStorage`**.
+- Created for the **IAIB 2026 Screening Round** — feel free to use and adapt for educational purposes.
